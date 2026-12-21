@@ -1,51 +1,40 @@
-# Architecture
+# OpenAEC IFCX architecture
 
-Start from the [IFCX Core project](https://info.buildingsmart.org/standards/calls-for-participation/ifcx-core-modularisation-call-for-project-sponsorship/)
-and the [alpha schema at 1a63082](https://github.com/buildingSMART/IFC5-development/blob/1a63082ada967c683cfacee2005f8f749c8e1b79/schema/ifcx.tsp).
-The [post-alpha proposal](https://github.com/buildingSMART/IFC5-development/pull/105)
-is under development.
+**Working draft · v0.1**
 
-## One window, two contributions
+Each discipline contributes to one shared model. Authors can describe
+the same object at the same path or connect distinct objects through
+references. The aim is to preserve that meaning across applications,
+storage formats and project revisions.
 
-The [alpha example](../examples/README.md) keeps the window name and the drawing
-label in separate documents. Both contributions use the same object path.
+## Topics
 
-```text
-base.ifcx         example::name = "Window"        ─┐
-                                                   ├─ one window with both attributes
-annotation.ifcx   example::drawingLabel = "W-01"  ─┘
-```
-
-The [expected result](../conformance/shared-path.json) covers the composed view.
-The source documents retain their own identities. A Git revision can record
-either file or both. Commit order does not determine layer order.
-
-## Design proposals to test
-
-These are OpenAEC proposals. The alpha example above covers only the first
-composition step. Each proposal needs a check before adoption.
-
-| Idea | How to test it |
-| --- | --- |
-| Edit one contribution independently | Change the drawing label to `W-02` and save only the annotation. Confirm that the base file is byte-for-byte unchanged and that opening the base alone shows no label. |
-| Preserve data from other disciplines | Add a cost attribute unknown to the drawing tool. Edit the label, reopen the model in the cost tool and compare the original cost value. The [reader tests](../crates/ifcx-core/tests/roundtrip.rs) cover preservation on a single read and write. |
-| Read only what a query needs | Request window labels without decoding mesh data. Compare the returned paths and labels with a full read, including a label contributed by a second layer. Measure bytes read and peak memory. |
-| Keep local indexes disposable | Reorder the stored records without changing their paths. Rebuild the local index and verify that the same windows and labels are found. Changing the annotation must invalidate any cached view that uses it. |
-
-For the last two experiments, distinguish the index specified by a candidate
-exchange format from a local acceleration cache. Record the exact upstream
-revision for the experiment. A local cache can be discarded at any time.
-
-## Open questions
-
-| Topic | Question | Starting point |
+| Topic | Main question | Example |
 | --- | --- | --- |
-| Identity | Which identifiers survive a save, an independent copy or the replacement of a component? | [Local identifiers and context](https://github.com/buildingSMART/IFC5-development/discussions/158) |
-| Composition | How should contributions to the same field combine, and when should the application surface a conflict? | [IFCCAD discussion](https://github.com/buildingSMART/IFC5-development/discussions/156) |
-| Relationships | What follows from the hierarchy, and what needs an explicit reference or order? | [Child relationships](https://github.com/buildingSMART/IFC5-development/discussions/160) |
-| Storage | Which references must remain stable when tables and indexes are rebuilt? | [Post-alpha index](https://github.com/buildingSMART/IFC5-development/blob/e54b563f1801f4a46ce374efdd40adad1e73a09a/schema/ifcx-index-file.tsp) |
+| [Modelling principles](modelling-principles.md) | What needs an identity, and how do objects relate? | Replacing a door closer and scheduling pile driving |
+| [Layer composition](layer-composition.md) | How do separate contributions form one view? | Adding a drawing label to a window |
+| [Storage](storage.md) | What must stay stable when records move? | Finding the same window after rebuilding an index |
 
-For a proposed decision, record its status, upstream revision, rationale and
-the smallest example that distinguishes the alternatives. Link to the affected
-[schemas](../schemas/) and [checks](../conformance/). Behaviour observed in a
-consumer application can motivate a question without settling it.
+These are OpenAEC design choices informed by the
+[IFCX Core project](https://info.buildingsmart.org/standards/calls-for-participation/ifcx-core-modularisation-call-for-project-sponsorship/)
+and the [IFC5 alpha node model at 1a63082](https://github.com/buildingSMART/IFC5-development/blob/1a63082ada967c683cfacee2005f8f749c8e1b79/schema/ifcx.tsp#L14-L19).
+
+## Questions for future discussions
+
+| Topic | Starting question |
+| --- | --- |
+| Shared schemas | When should two disciplines share a definition, and how can it evolve without breaking existing files? |
+| Validation | Which checks apply to a single contribution and which require the composed model? |
+| Project references | How can a reader locate the right contribution when a project spans several files? |
+| Variants and history | How can a team compare alternatives within a revision and recover the exact model it issued? |
+
+## When to revisit a principle
+
+Use these defaults across disciplines. Domain decisions such as how to
+measure driven length belong in the relevant [schema](../schemas/README.md).
+Revisit a principle when an upstream change affects it or a concrete
+example loses identity, meaning or data.
+
+Record a proposed change on the relevant page with its status, rationale,
+upstream revision and the smallest example that shows the problem. Link to
+the [expected result](../conformance/README.md) when available.
