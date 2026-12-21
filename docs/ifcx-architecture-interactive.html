@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ifcx-rs · Architecture</title>
+<title>OpenAEC IFCX · Architecture</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -418,7 +418,7 @@ footer {
 
 <!-- ═══ HEADER ═══════════════════════════════════════════════════════ -->
 <header>
-  <div class="logo"><em>ifcx-rs</em><span>· System Architecture</span></div>
+  <div class="logo"><em>OpenAEC IFCX</em><span>· System Architecture</span></div>
   <div class="header-sep"></div>
 
   <div class="phase-filters">
@@ -514,7 +514,7 @@ footer {
     </div>
 
     <!-- ╔══════════════════════════════════╗ -->
-    <!-- ║ CENTER · ifcx-rs kernel          ║ -->
+    <!-- ║ CENTER · IFCX-kern          ║ -->
     <!-- ╚══════════════════════════════════╝ -->
     <div>
 
@@ -567,7 +567,7 @@ footer {
       <!-- KERNEL -->
       <div class="sec-head reveal" style="margin-top:4px;">
         <div class="sec-num" style="background:#e05a2b22;border:1px solid #e05a2b;color:#e05a2b;">1</div>
-        <div class="sec-label" style="color:#e05a2b;">ifcx-rs kernel · IFCX = enige source of truth</div>
+        <div class="sec-label" style="color:#e05a2b;">IFCX-kern · IFCX = enige source of truth</div>
         <div class="sec-line" style="background:#e05a2b22;"></div>
       </div>
 
@@ -884,7 +884,7 @@ footer {
   <span class="ft-badge" style="background:#58a6ff22;color:#58a6ff;border:1px solid #58a6ff44;">wasm-bindgen</span>
   <span class="ft-badge" style="background:#3fb95022;color:#3fb950;border:1px solid #3fb95044;">pyo3</span>
   <span class="ft-badge" style="background:#bc8cff22;color:#bc8cff;border:1px solid #bc8cff44;">ifc-lite (MIT)</span>
-  <span class="ft-copy">LGPL / MIT · Open AEC Foundation · ifcx-rs v0.1</span>
+  <span class="ft-copy">LGPL / MIT · Open AEC Foundation · OpenAEC IFCX v0.1</span>
 </footer>
 
 <!-- ═══ DETAIL PANEL ═════════════════════════════════════════════════ -->
@@ -952,7 +952,7 @@ const panels = {
     sup: 'Consumer · Rust API',
     title: 'Warmteverlies API',
     sections: [
-      { title: 'Integratie', items: ['Roept ifcx-rs aan via cdylib DLL', 'Stuurt IFCX query voor specifieke elements', 'Ontvangt IFCX response met U-waarden', 'Volledig offline — geen netwerk nodig'] },
+      { title: 'Integratie', items: ['Roept OpenAEC IFCX aan via cdylib DLL', 'Stuurt IFCX query voor specifieke elements', 'Ontvangt IFCX response met U-waarden', 'Volledig offline — geen netwerk nodig'] },
       { title: 'Typische query flow', items: ['Query: alle IfcWall nodes met ThermalProperties', 'Response: IFCX met U-waarde per element', 'Berekening: warmteverlies = U × A × ΔT', 'Output: resultaten als IFCX of eigen format'] }
     ]
   },
@@ -960,7 +960,7 @@ const panels = {
     sup: 'Consumer · Fase 3',
     title: '3D Editor',
     sections: [
-      { title: 'Distributiemodi', items: ['Browser: WASM build van ifcx-rs core', 'Desktop: Tauri v2 met Rust core embedded', 'Zelfde HTML/JS frontend voor beide', 'Geen code duplicatie'] },
+      { title: 'Distributiemodi', items: ['Browser: WASM build van ifcx-core', 'Desktop: Tauri v2 met Rust core embedded', 'Zelfde HTML/JS frontend voor beide', 'Geen code duplicatie'] },
       { title: 'Rendering stack', items: ['wgpu als WebGPU abstractielaag', 'GPU instancing: 1 draw call per element type', 'LOD driven door camera afstand', 'Frustum culling via BVH spatial index'] },
       { title: 'Non-destructive editing', items: ['Wijzigingen schrijven naar edit_session.ifcx', 'Base model blijft onaangeroerd', 'Merge op runtime: base + delta = view', 'IFC5 native concept — gratis meegekregen'] }
     ]
@@ -978,8 +978,8 @@ const panels = {
     sup: 'Distribution target',
     title: 'Tauri v2 desktop app',
     sections: [
-      { title: 'Waarom Tauri boven Electron?', items: ['Rust backend i.p.v. Node.js — native performance', 'WebView i.p.v. Chromium bundelen → <15MB vs 150MB+', 'Dezelfde ifcx-rs crate, geen duplicatie', 'Tauri commands = directe Rust function calls'] },
-      { title: 'Architectuur', items: ['Frontend: HTML/CSS/JS (zelfde als browser build)', 'Backend: ifcx-rs als Tauri plugin', 'IPC: Tauri commands i.p.v. HTTP calls', 'File access: Tauri FS API voor lokale IFCX files'] },
+      { title: 'Waarom Tauri boven Electron?', items: ['Rust backend i.p.v. Node.js — native performance', 'WebView i.p.v. Chromium bundelen → <15MB vs 150MB+', 'Dezelfde ifcx-core crate, geen duplicatie', 'Tauri commands = directe Rust function calls'] },
+      { title: 'Architectuur', items: ['Frontend: HTML/CSS/JS (zelfde als browser build)', 'Backend: OpenAEC IFCX als Tauri plugin', 'IPC: Tauri commands i.p.v. HTTP calls', 'File access: Tauri FS API voor lokale IFCX files'] },
       { title: 'Cross-platform', items: ['Windows: .msi installer', 'Linux: .deb / .AppImage', 'macOS: .dmg (optioneel)', 'Auto-update via GitHub Releases'] }
     ]
   },

@@ -1,0 +1,25 @@
+{
+  "header": {
+    "id": "urn:example:shared-path:annotation",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "1.0.0",
+    "author": "OpenAEC",
+    "timestamp": "2026-12-21T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "example::drawingLabel": {
+      "value": {
+        "dataType": "String"
+      }
+    }
+  },
+  "data": [
+    {
+      "path": "fcd72c36-f1ea-4b9d-9843-20bb9c78eb07",
+      "attributes": {
+        "example::drawingLabel": "W-01"
+      }
+    }
+  ]
+}

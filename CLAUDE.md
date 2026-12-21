@@ -1,4 +1,4 @@
-# ifcx-rs — IFCX (IFC5) Toolkit
+# OpenAEC IFCX
 
 Rust-gebaseerde toolkit voor het parsen, bewerken, valideren en visualiseren van IFCX (IFC5 JSON) bestanden.
 
@@ -68,7 +68,7 @@ Zie `docs/ifcx-architecture-v2.html` voor het volledige diagram.
 
 ---
 
-## Consumers (andere projecten die ifcx-rs gebruiken)
+## Consumers (andere projecten die de IFCX-toolkit gebruiken)
 
 - **warmteverliesberekening** — ISSO 51 berekeningen, isso51:: namespace
 - **OpenAEC-BIM-validator** — IFC validatie, IDS checking

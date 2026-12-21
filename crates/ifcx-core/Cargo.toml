@@ -4,6 +4,7 @@ description = "IFCX (IFC5 JSON) parser, document model, ECS store, and query eng
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 
 [dependencies]
 serde = { workspace = true }

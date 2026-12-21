@@ -4,6 +4,7 @@ description = "Non-destructive IFCX editor — delta layers, operations, undo/re
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 
 [dependencies]
 ifcx-core = { workspace = true }
