@@ -1,8 +1,5 @@
-//! IFCX JSON parser.
-//!
-//! Currently uses serde_json for parsing. Future: sonic-rs (SIMD) for
-//! 3-5x speedup on large files, and streaming parse with byte-offset
-//! indexing for lazy loading.
+//! Read and write IFCX JSON with `serde_json`.
+//! File reads load the whole document into memory.
 
 use crate::{IfcxDocument, Result};
 use std::path::Path;
@@ -34,15 +31,6 @@ pub fn to_file(doc: &IfcxDocument, path: &Path) -> Result<()> {
     std::fs::write(path, json)?;
     Ok(())
 }
-
-// TODO: Fase 1 — streaming parser
-//
-// pub struct StreamingParser { ... }
-//
-// - Uses memmap2 to memory-map the file (no heap allocation)
-// - First pass: build byte-offset index (path → offset in file)
-// - Lazy load: only parse entry payload when accessed
-// - sonic-rs for SIMD-accelerated JSON parsing
 
 #[cfg(test)]
 mod tests {

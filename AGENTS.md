@@ -9,9 +9,8 @@ implementation. Start with the [repository guide](README.md).
   as the primary technical reference. Cite the revision you used. Distinguish
   the alpha format, ongoing proposals and OpenAEC decisions.
 - Record design choices and open questions in [architecture](architecture/README.md).
-  The diagrams in [docs](docs/README.md) are early sketches. Use Explorer and
-  the domain apps to find concrete use cases. Check their assumptions against
-  the upstream work before adopting a shared rule.
+  Use Explorer and the domain apps to find concrete use cases. Check their
+  assumptions against the upstream work before adopting a shared rule.
 - Keep IFCX layer composition separate from Git history. Describe which
   contributions form a model independently of how files are versioned.
 
@@ -37,5 +36,6 @@ implementation. Start with the [repository guide](README.md).
 - The JSON schema derived from Rust types describes the reader. Check claims
   about IFCX conformance against the specific upstream revision.
 - Run `cargo test -p ifcx-core` for core changes and `cargo test --workspace`
-  for workspace changes. See the [build notes](README.md#rust-workspace)
-  for Python compatibility. For documentation changes, check links and paths.
+  for workspace changes. For changes to browser support, run
+  `cargo check -p ifcx-core --target wasm32-unknown-unknown`.
+  For documentation changes, check links and paths.
