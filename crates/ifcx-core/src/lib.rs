@@ -1,36 +1,24 @@
 //! # ifcx-core
 //!
-//! Core library for parsing, querying, and manipulating IFCX (IFC5 JSON) documents.
+//! Read and write IFCX JSON with [`parser`]. The [`document`] module defines
+//! the data model. Use [`query`] to filter entries and [`compose`] to combine
+//! contributions from multiple layers.
 //!
-//! ## Design principles
+//! ## Header metadata
 //!
-//! - **IFCX is the source of truth** — no shadow models, everything lives in the document
-//! - **Performance first** — streaming parse, lazy loading, zero-copy binary cache
-//! - **Namespace extensible** — custom namespaces via the standard IFCX mechanism
-//!
-//! Header metadata is optional: an absent header or field stays absent when saved,
+//! Header metadata is optional. An absent header or field stays absent when saved,
 //! while an explicitly empty string stays empty. In the Rust API these are
 //! `None` and `Some(String::new())`, respectively. Explicit JSON `null` is rejected
 //! for headers and their string fields. [`IfcxDocument::new`] supplies metadata
-//! for a new document; parsing and saving never generate it. Empty `imports` and
+//! for a new document. Parsing and saving never generate it. Empty `imports` and
 //! `schemas` are still written even when the source omitted those collections.
-//! The derived JSON schema describes this reader model, not a complete external
-//! buildingSMART conformance check.
-//!
-//! ## Modules
-//!
-//! - [`document`] — IFCX document model (IfcxDocument, IfcxDataEntry, IfcxHeader)
-//! - [`compose`] — Layer composition (merge multiple IFCX overlays)
-//! - [`parser`] — Streaming JSON parser (future: sonic-rs SIMD)
-//! - [`store`] — ECS-based in-memory store (hecs)
-//! - [`query`] — Query engine for filtering and traversing entries
-//! - [`schema`] — IFCX schema validation
-//! - [`cache`] — Binary cache for fast re-opening (future: rkyv)
+//! The derived JSON schema describes the reader model. Full IFCX conformance
+//! requires additional checks.
 //!
 //! ## Quick start
 //!
 //! ```rust
-//! use ifcx_core::{IfcxDocument, IfcxDataEntry};
+//! use ifcx_core::parser;
 //!
 //! // Parse from JSON
 //! let json = r#"{
@@ -45,19 +33,16 @@
 //!     "schemas": {},
 //!     "data": []
 //! }"#;
-//! let doc: IfcxDocument = serde_json::from_str(json).unwrap();
+//! let doc = parser::from_str(json).unwrap();
 //! assert!(doc.data.is_empty());
 //! assert_eq!(doc.header.as_ref().unwrap().author.as_deref(), Some("test"));
 //! ```
 
-pub mod cache;
 pub mod compose;
 pub mod document;
 pub mod error;
 pub mod parser;
 pub mod query;
-pub mod schema;
-pub mod store;
 
 // Re-export key types
 pub use document::{IfcxDataEntry, IfcxDocument, IfcxHeader, IfcxImport};

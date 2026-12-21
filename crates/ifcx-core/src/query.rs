@@ -1,7 +1,4 @@
-//! Query engine for filtering and traversing IFCX entries.
-//!
-//! Provides a fluent API for querying entries by class, attributes,
-//! spatial bounds, and parent/child relationships.
+//! Filter IFCX entries by class, attribute or parent path.
 
 use crate::document::{IfcxDataEntry, IfcxDocument};
 
@@ -62,10 +59,6 @@ impl<'a> Query<'a> {
         self.entries.into_iter().next()
     }
 }
-
-// TODO: Fase 1 — parallel query via rayon
-// TODO: Fase 2 — spatial queries (BVH, viewport culling)
-// TODO: Fase 2 — property aggregation (sum areas, count by type)
 
 #[cfg(test)]
 mod tests {

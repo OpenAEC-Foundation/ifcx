@@ -1,0 +1,19 @@
+# Conformance cases
+
+Each case pairs small inputs with an expected result that can be checked
+independently of a programming language.
+
+## Shared path
+
+Compose [base.ifcx](../examples/shared-path/base.ifcx) and
+[annotation.ifcx](../examples/shared-path/annotation.ifcx) in that order.
+Compare the resulting data entries with [shared-path.json](shared-path.json).
+Compare JSON values, ignoring the order of object keys.
+
+Expect one entry with the original path and both attributes. Two entries,
+a regenerated path or a missing attribute fail this case. This checks only
+the combination of distinct attributes at a shared path. Precedence, deletion,
+inheritance and schema validation are outside its scope.
+
+Run the [Rust check](../crates/ifcx-core/tests/shared_path.rs) from the
+workspace root with `cargo test -p ifcx-core --test shared_path`.
