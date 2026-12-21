@@ -6,6 +6,9 @@ The upstream examples are experimental. OpenAEC proposals are labelled separatel
 
 ## Start here
 
+Read the [illustrated modelling guide](architecture/README.md) to see what
+happens when a door closer is replaced or a pile-driving task moves by a day.
+
 | Directory | Contents |
 | --- | --- |
 | [architecture](architecture/) | Design questions and decisions about identity, composition, relationships and storage |
