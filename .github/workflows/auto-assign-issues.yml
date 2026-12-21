@@ -11,4 +11,4 @@ jobs:
   assign:
     uses: OpenAEC-Foundation/conventions/.github/workflows/auto-assign-issues.yml@main
     with:
-      assignees: '["jochem25"]'
+      assignees: '["BjornFidder"]'
