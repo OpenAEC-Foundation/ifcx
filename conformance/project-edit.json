@@ -1,0 +1,36 @@
+[
+  {
+    "path": "taak-heien-1",
+    "attributes": {
+      "openaec::planning::activity": {
+        "name": "Heien P01 t/m P02",
+        "predefinedType": "CONSTRUCTION",
+        "start": "2027-01-11",
+        "endExclusive": "2027-01-12"
+      },
+      "openaec::work::reference": [
+        {
+          "work": "werk-heien",
+          "elements": ["paal-01", "paal-02"]
+        }
+      ]
+    }
+  },
+  {
+    "path": "taak-heien-2",
+    "attributes": {
+      "openaec::planning::activity": {
+        "name": "Heien P03 t/m P06",
+        "predefinedType": "CONSTRUCTION",
+        "start": "2027-01-12",
+        "endExclusive": "2027-01-13"
+      },
+      "openaec::work::reference": [
+        {
+          "work": "werk-heien",
+          "elements": ["paal-03", "paal-04", "paal-05", "paal-06"]
+        }
+      ]
+    }
+  }
+]

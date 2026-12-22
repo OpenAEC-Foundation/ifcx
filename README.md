@@ -30,16 +30,19 @@ composed object with [the expected result](conformance/shared-path.json).
 
 ## Rust workspace
 
-The [workspace](Cargo.toml) contains three crates.
+Use [ifcx-core](crates/ifcx-core/) to parse and write IFCX JSON, query entries
+and combine contributions at shared paths. Use [ifcx-api](crates/ifcx-api/)
+for [project sessions](architecture/project-api.md) that track the source of
+a value and apply a batch of edits to one chosen layer. Use
+[ifcx-save](crates/ifcx-save/), also available as `ifcx_core::save`, to
+[save an opened file without losing anything](architecture/saving-and-merging.md) in it.
 
-- [ifcx-core](crates/ifcx-core/) reads and writes IFCX JSON, filters entries and
-  combines contributions at the same path across layers. See the
-  [Rust API guide](docs/README.md) for examples.
-- [ifcx-save](crates/ifcx-save/) [saves an opened file without losing anything](architecture/saving-and-merging.md)
-  in it. It is also available as `ifcx_core::save`.
-- [ifcx-save-wasm](crates/ifcx-save-wasm/) is that crate for tools in
-  TypeScript, for the browser, a worker and Node. `node crates/ifcx-save-wasm/build.mjs`
-  builds and checks `target/ifcx-save`. Copy that folder to the tool.
+[ifcx-save-wasm](crates/ifcx-save-wasm/) is `ifcx-save` for tools in TypeScript,
+for the browser, a worker and Node. `node crates/ifcx-save-wasm/build.mjs`
+builds and checks `target/ifcx-save`. Copy that folder to the tool.
+
+Try `cargo run -p ifcx-api --example pile_driving` to move one pile between
+tasks while preserving the cost item. See the [Rust API guide](docs/README.md).
 
 Run `cargo test --workspace` from the repository root. To check browser
 compatibility with the WebAssembly target installed, run
