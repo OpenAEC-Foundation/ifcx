@@ -1,7 +1,8 @@
 # Working on OpenAEC IFCX
 
-This repository holds shared IFCX definitions, small examples and the Rust
-implementation. Start with the [repository guide](README.md).
+This repository holds the OpenAEC IFCX architecture, small examples,
+language-independent conformance cases and the Rust implementation.
+Start with the [repository guide](README.md).
 
 ## Deciding what belongs here
 
@@ -13,12 +14,14 @@ implementation. Start with the [repository guide](README.md).
   assumptions against the upstream work before adopting a shared rule.
 - Keep IFCX layer composition separate from Git history. Describe which
   contributions form a model independently of how files are versioned.
+- Propose and version shared definitions in [ifcx-schema](https://github.com/OpenAEC-Foundation/ifcx-schema).
+  Check for existing definitions and document scope, units, reference targets
+  and compatibility there. Keep application settings with the application.
 
-## Changing a schema or behaviour
+## Changing shared behaviour
 
-1. Check for an existing definition before adding one in [schemas](schemas/README.md).
-   Describe its scope, units where relevant, references and compatibility.
-   Keep application settings in the application that owns them.
+1. Describe the rule in [architecture](architecture/README.md). Distinguish
+   checks on a single value from checks that need the composed model.
 2. Add the smallest synthetic input that demonstrates the change in
    [examples](examples/README.md). For multiple layers, specify their order.
 3. Put the expected result in [conformance](conformance/README.md) so another

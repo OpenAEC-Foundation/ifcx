@@ -31,7 +31,7 @@ and the [IFC5 alpha node model at 1a63082](https://github.com/buildingSMART/IFC5
 ## When to revisit a principle
 
 Use these defaults across disciplines. Domain decisions such as how to
-measure driven length belong in the relevant [schema](../schemas/README.md).
+measure driven length belong in the relevant [schema](https://github.com/OpenAEC-Foundation/ifcx-schema).
 Revisit a principle when an upstream change affects it or a concrete
 example loses identity, meaning or data.
 
