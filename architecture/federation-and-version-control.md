@@ -122,7 +122,8 @@ Use `project.ifcx` as the entry point for the default view. This proposed
 For a small project, version the project file and its local layers together.
 For a reproducible release, also pin or package any external inputs,
 including schemas. A complete export should open and validate offline
-without a `.git` directory.
+without a `.git` directory. See [what survives a save](opinions-and-history.md#what-survives-a-save)
+for the exact contributions and evidence K1 needs at R4.
 
 ## Checks to try
 

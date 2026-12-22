@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="368" viewBox="0 0 620 368" role="img" aria-labelledby="title description">
+  <title id="title">What the working project keeps at R4</title>
+  <desc id="description">Architecture still contributes 350 mm, structure 450 mm and the decision 375 mm. The composed view shows 375 mm. The earlier structural value of 400 mm remains evidence for review.</desc>
+  <style>
+    .canvas { fill: #fff }
+    text { font: 18px Arial, sans-serif; fill: #243c56; text-anchor: middle }
+    .bold { font-weight: bold }
+    .start { text-anchor: start }
+    .box { fill: #f1f5f9; stroke: #8ca0b8; stroke-width: 1.4 }
+    .source { fill: #deedff; stroke: #5282b7; stroke-width: 1.5 }
+    .result { fill: #dcf7ed; stroke: #148568; stroke-width: 1.5 }
+    .warn { fill: #fff0cc; stroke: #bd781b; stroke-width: 1.5 }
+    .edge { stroke: #506782; stroke-width: 2; fill: none; marker-end: url(#arrow) }
+    .label { font-size: 19px }
+    .rule { stroke: #647d94; stroke-width: 2; fill: none }
+    .tip { fill: #506782 }
+    @media (prefers-color-scheme: dark) {
+      .canvas { fill: #0d1117 }
+      text { fill: #f0f6fc }
+      .box { fill: #192737; stroke: #67809b }
+      .source { fill: #192f4a; stroke: #82bfff }
+      .result { fill: #113d36; stroke: #4dd8ad }
+      .warn { fill: #46330f; stroke: #e4ad55 }
+      .edge { stroke: #a4bbd3 }
+      .rule { stroke: #819cb7 }
+      .tip { fill: #a4bbd3 }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path class="tip" d="M0 0 L12 6 L0 12 Z"/>
+    </marker>
+  </defs>
+  <rect class="canvas" width="620" height="368" rx="14"/>
+  <text class="bold" x="100" y="32">Earlier edits</text>
+  <text class="bold" x="321" y="32">Current layers</text>
+  <text class="bold" x="524" y="32">View</text>
+  <rect class="box" x="21" y="58" width="158" height="44" rx="8"/>
+  <text x="100" y="86">300 mm</text>
+  <rect class="box" x="21" y="142" width="158" height="44" rx="8"/>
+  <text x="100" y="170">400 mm</text>
+  <path class="edge" d="M180 80H211"/>
+  <path class="edge" d="M180 164H211"/>
+  <rect class="source" x="215" y="46" width="212" height="68" rx="8"/>
+  <text x="321" y="72">Architecture</text>
+  <text class="bold" x="321" y="98">350 mm</text>
+  <rect class="source" x="215" y="130" width="212" height="68" rx="8"/>
+  <text x="321" y="156">Structure</text>
+  <text class="bold" x="321" y="182">450 mm</text>
+  <rect class="source" x="215" y="214" width="212" height="68" rx="8"/>
+  <text x="321" y="240">Decisions</text>
+  <text class="bold" x="321" y="266">375 mm</text>
+  <path class="rule" d="M428 80H449V248H428"/>
+  <path class="rule" d="M428 164H449"/>
+  <path class="edge" d="M449 164H473"/>
+  <rect class="result" x="476" y="130" width="126" height="68" rx="8"/>
+  <text x="539" y="156">K1</text>
+  <text class="bold" x="539" y="182">375 mm</text>
+  <path class="edge" d="M100 187V327H211"/>
+  <rect class="warn" x="215" y="305" width="386" height="44" rx="8"/>
+  <text x="408" y="333">Reviewed at 400 mm · check again</text>
+  <path class="edge" d="M321 283V301"/>
+</svg>

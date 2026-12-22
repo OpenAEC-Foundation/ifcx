@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="321" viewBox="0 0 620 321" role="img" aria-labelledby="title description">
+  <title id="title">Reading a label without loading geometry</title>
+  <desc id="description">A lookup maps a window UUID to index block 2. That block points to row 8 in a label table. Only the relevant blocks are decoded. Geometry stays compressed.</desc>
+  <style>
+    .canvas { fill: #fff }
+    text { font: 18px Arial, sans-serif; fill: #243c56; text-anchor: middle }
+    .bold { font-weight: bold }
+    .start { text-anchor: start }
+    .box { fill: #f1f5f9; stroke: #8ca0b8; stroke-width: 1.4 }
+    .source { fill: #deedff; stroke: #5282b7; stroke-width: 1.5 }
+    .result { fill: #dcf7ed; stroke: #148568; stroke-width: 1.5 }
+    .warn { fill: #fff0cc; stroke: #bd781b; stroke-width: 1.5 }
+    .edge { stroke: #506782; stroke-width: 2; fill: none; marker-end: url(#arrow) }
+    .label { font-size: 19px }
+    .rule { stroke: #adbdcd; stroke-width: 1 }
+    .tip { fill: #506782 }
+    @media (prefers-color-scheme: dark) {
+      .canvas { fill: #0d1117 }
+      text { fill: #f0f6fc }
+      .box { fill: #192737; stroke: #67809b }
+      .source { fill: #192f4a; stroke: #82bfff }
+      .result { fill: #113d36; stroke: #4dd8ad }
+      .warn { fill: #46330f; stroke: #e4ad55 }
+      .edge { stroke: #a4bbd3 }
+      .rule { stroke: #48607b }
+      .tip { fill: #a4bbd3 }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path class="tip" d="M0 0 L12 6 L0 12 Z"/>
+    </marker>
+  </defs>
+  <rect class="canvas" width="620" height="321" rx="14"/>
+  <rect class="source" x="17" y="16" width="206" height="44" rx="8"/>
+  <text x="120" y="44">Window UUID</text>
+  <path class="edge" d="M224 38H361"/>
+  <text x="293" y="28">lookup</text>
+  <rect class="box" x="365" y="16" width="234" height="44" rx="8"/>
+  <text x="482" y="44">Local node 310</text>
+  <text class="bold start" x="18" y="105">Index blocks</text>
+  <path class="edge" d="M482 61V120"/>
+  <rect class="box" x="21" y="124" width="170" height="44" rx="8"/>
+  <text x="106" y="152">0–127</text>
+  <rect class="box" x="212" y="124" width="170" height="44" rx="8"/>
+  <text x="297" y="152">128–255</text>
+  <rect class="source" x="401" y="124" width="194" height="44" rx="8"/>
+  <text x="498" y="152">256–383</text>
+  <path class="edge" d="M498 169V219H124V250"/>
+  <text x="310" y="207">Label · row 8</text>
+  <rect class="result" x="17" y="254" width="214" height="44" rx="8"/>
+  <text x="124" y="282">Labels 0–63</text>
+  <rect class="box" x="275" y="254" width="320" height="44" rx="8"/>
+  <text x="435" y="282">Geometry stays compressed</text>
+</svg>

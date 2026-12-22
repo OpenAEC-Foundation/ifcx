@@ -15,7 +15,8 @@ storage formats and project revisions.
 | [Structural analysis](structural-analysis.md) | How can a solver refine its mesh without changing the building? | One physical beam, one analytical member and four finite elements |
 | [Layer composition](layer-composition.md) | Which contributions form a view and which overrides require review? | Sharing a structural subproject between two views |
 | [Federation and version control](federation-and-version-control.md) | Why can a decision need review when the composed model looks unchanged? | Following column K1 through four revisions |
-| [Storage](storage.md) | What must stay stable when records move? | Finding the same window after rebuilding an index |
+| [Opinions and history](opinions-and-history.md) | Which contributions survive a save and which edits belong in Git? | Reopening a decision on K1 and editing two occurrences of a CAD block |
+| [Compact storage](storage.md) | How can we read one value without decoding the entire model? | Finding a window label after repacking component tables |
 
 These are OpenAEC design choices informed by the
 [IFCX Core project](https://info.buildingsmart.org/standards/calls-for-participation/ifcx-core-modularisation-call-for-project-sponsorship/)
@@ -28,6 +29,8 @@ and the [IFC5 alpha node model at 1a63082](https://github.com/buildingSMART/IFC5
 | Shared schemas | When should two disciplines share a definition, and how can it evolve without breaking existing files? |
 | Validation | How should a schema express which disagreements require review? |
 | Project references | How should a reader handle repeated imports and unavailable external sources? |
+| Incremental changes | How should a change file withdraw an override so the lower value becomes visible again? |
+| Compact storage | Which block sizes work well for both selective reads and small edits? |
 | Variants and history | When should a design alternative use a separate view, a branch or both? |
 
 ## When to revisit a principle

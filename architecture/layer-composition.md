@@ -104,6 +104,9 @@ independently. Keep a value and its unit together when replacing one
 alone could change the meaning. The [shared schema](https://github.com/OpenAEC-Foundation/ifcx-schema)
 should define that boundary so every reader applies the same rule.
 
+An explicit override can matter even when it equals the value below it.
+See [how two occurrences respond to a change in their definition](opinions-and-history.md#why-keep-an-equal-value).
+
 ## Decide when to review
 
 These are proposed OpenAEC validation policies for a group of layers.
@@ -176,4 +179,4 @@ The [IFCCAD discussion](https://github.com/buildingSMART/IFC5-development/discus
 covers explicit conflict resolution. The project conventions and policies
 above are design guidance for OpenAEC.
 
-[Architecture](README.md) · [Federation and version control](federation-and-version-control.md) · [Storage](storage.md)
+[Architecture](README.md) · [Federation and version control](federation-and-version-control.md) · [Compact storage](storage.md)
