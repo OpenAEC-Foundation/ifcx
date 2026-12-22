@@ -10,21 +10,21 @@ IFC5 alpha format from OpenAEC proposals and decisions.
 
 ## Where to contribute
 
-| Question | Where to work |
+| Repository | What belongs here |
 | --- | --- |
-| How should applications handle identity, relationships, layers and storage? | [Architecture](architecture/README.md) in this repository |
-| How can another implementation check its behaviour? | [Example inputs](examples/) and [expected results](conformance/) in this repository |
-| How should the Rust reader, writer or query API behave? | [ifcx-core](crates/ifcx-core/) in this repository |
-| What does a shared attribute mean, and which schema release defines it? | [ifcx-schema](https://github.com/OpenAEC-Foundation/ifcx-schema) |
-| How do several disciplines work together on a building? | [ifcx-explorer](https://github.com/OpenAEC-Foundation/ifcx-explorer) for the reference building, viewer and integrations |
+| **ifcx** (this repository) | [Architecture](architecture/README.md) for identity, references, layers and storage. The [Rust library](crates/ifcx-core/) reads, writes and composes IFCX documents. |
+| [ifcx-schema](https://github.com/OpenAEC-Foundation/ifcx-schema) | Shared domain concepts and application-specific definitions, published together in [schema releases](https://github.com/OpenAEC-Foundation/ifcx-schema/releases). |
+| [ifcx-explorer](https://github.com/OpenAEC-Foundation/ifcx-explorer) | The reference building, viewer and Studio integrations that show how disciplines share a model. |
 
 ## Explore the architecture
 
 The [illustrated modelling guide](architecture/modelling-principles.md) shows
 what a damage report refers to after a door closer is replaced and how a
-planner and an estimator can refer to the same pile-driving work.
+planner and an estimator can refer to the same pile-driving work. See the
+[work schema](https://github.com/OpenAEC-Foundation/ifcx-schema/blob/main/parts/work.ifcx)
+and the [six-pile example](https://github.com/OpenAEC-Foundation/ifcx-schema/blob/main/examples/heiwerk.ifcx).
 
-For a small, testable example, follow [one object across two layers](examples/).
+To check an implementation, follow [one object across two layers](examples/).
 One layer supplies its name and another adds a drawing label. Compare the
 composed object with [the expected result](conformance/shared-path.json).
 
