@@ -16,12 +16,17 @@ here to `window17`.
 | Address | What it identifies | Lifetime |
 | --- | --- | --- |
 | Object path | The window or a specific occurrence | Across saves, layers and repacking |
-| Component type and row | The label value in one table | One snapshot |
+| Component type and row | The label value in one table | One snapshot or change file |
 | Block and byte offset | Where the encoded data lives | One physical layout |
 
 When moving rows, update every affected reference and publish the index
 and tables together. Keep the index required to interpret the package.
 A reader can discard and rebuild an extra lookup cache.
+
+For [incremental saves](incremental-saves.md), leave the base tables in
+place. Each change file has its own row numbers. See [what happens when
+K2 disappears](incremental-saves.md#what-happens-when-k2-disappears)
+for an example of rebuilding the index during compaction.
 
 ## One model, several encodings
 

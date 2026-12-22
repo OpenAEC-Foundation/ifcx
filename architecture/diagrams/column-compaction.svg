@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="305" viewBox="0 0 620 305" role="img" aria-labelledby="title description">
+  <title id="title">The width table after removing column K2</title>
+  <desc id="description">After removing K2, its 350 mm row remains in the base. Compaction moves K3 from row 2 to row 1 and K4 from row 3 to row 2. K3 still measures 400 mm.</desc>
+  <style>
+    .canvas { fill: #fff }
+    text { font: 19px Arial, sans-serif; fill: #243c56; text-anchor: middle }
+    .bold { font-weight: bold }
+    .start { text-anchor: start }
+    .box { fill: #f1f5f9; stroke: #8ca0b8; stroke-width: 1.4 }
+    .source { fill: #deedff; stroke: #5282b7; stroke-width: 1.5 }
+    .result { fill: #dcf7ed; stroke: #148568; stroke-width: 1.5 }
+    .warn { fill: #fff0cc; stroke: #bd781b; stroke-width: 1.5 }
+    .edge { stroke: #506782; stroke-width: 2; fill: none; marker-end: url(#arrow) }
+    .rule { stroke: #647d94; stroke-width: 2; fill: none }
+    .tip { fill: #506782 }
+    @media (prefers-color-scheme: dark) {
+      .canvas { fill: #0d1117 }
+      text { fill: #f0f6fc }
+      .box { fill: #192737; stroke: #67809b }
+      .source { fill: #192f4a; stroke: #82bfff }
+      .result { fill: #113d36; stroke: #4dd8ad }
+      .warn { fill: #46330f; stroke: #e4ad55 }
+      .edge { stroke: #a4bbd3 }
+      .rule { stroke: #819cb7 }
+      .tip { fill: #a4bbd3 }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path class="tip" d="M0 0 L12 6 L0 12 Z"/>
+    </marker>
+  </defs>
+  <rect class="canvas" width="620" height="305" rx="14"/>
+  <text class="bold" x="139" y="32">Original table</text>
+  <text class="bold" x="481" y="32">Compacted table</text>
+  <rect class="box" x="16" y="51" width="246" height="46" rx="8"/>
+  <text x="60" y="81">Row 0</text>
+  <text class="bold" x="130" y="81">K1</text>
+  <text x="208" y="81">300 mm</text>
+  <rect class="warn" x="16" y="110" width="246" height="46" rx="8"/>
+  <text x="60" y="140">Row 1</text>
+  <text class="bold" x="130" y="140">K2</text>
+  <text x="208" y="140">350 mm</text>
+  <rect class="source" x="16" y="169" width="246" height="46" rx="8"/>
+  <text x="60" y="199">Row 2</text>
+  <text class="bold" x="130" y="199">K3</text>
+  <text x="208" y="199">400 mm</text>
+  <rect class="box" x="16" y="228" width="246" height="46" rx="8"/>
+  <text x="60" y="258">Row 3</text>
+  <text class="bold" x="130" y="258">K4</text>
+  <text x="208" y="258">450 mm</text>
+  <rect class="box" x="358" y="51" width="246" height="46" rx="8"/>
+  <text x="402" y="81">Row 0</text>
+  <text class="bold" x="472" y="81">K1</text>
+  <text x="550" y="81">300 mm</text>
+  <rect class="source" x="358" y="110" width="246" height="46" rx="8"/>
+  <text x="402" y="140">Row 1</text>
+  <text class="bold" x="472" y="140">K3</text>
+  <text x="550" y="140">400 mm</text>
+  <rect class="box" x="358" y="169" width="246" height="46" rx="8"/>
+  <text x="402" y="199">Row 2</text>
+  <text class="bold" x="472" y="199">K4</text>
+  <text x="550" y="199">450 mm</text>
+  <path class="edge" d="M265 74H354"/>
+  <path class="edge" d="M265 192C304 192 311 133 354 133"/>
+  <path class="edge" d="M265 251C304 251 311 192 354 192"/>
+  <path class="rule" d="M110 133H150"/>
+  <text x="310" y="116">Unused</text>
+</svg>

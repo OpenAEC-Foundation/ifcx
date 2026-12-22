@@ -92,6 +92,10 @@ Merge parallel edits [against their common base](federation-and-version-control.
 before compacting. Replace the sequence with a new snapshot when it
 reproduces the same authored state and source information.
 
+See [how three files can all use row zero](incremental-saves.md#how-can-three-files-all-use-row-zero)
+for the difference between the identity of an entry and the location of
+its value during compaction.
+
 Suppose the decisions layer already sets 375 mm and structure sets 450 mm.
 
 | Edit to the decisions layer | Next view |

@@ -17,6 +17,7 @@ storage formats and project revisions.
 | [Federation and version control](federation-and-version-control.md) | Why can a decision need review when the composed model looks unchanged? | Following column K1 through four revisions |
 | [Opinions and history](opinions-and-history.md) | Which contributions survive a save and which edits belong in Git? | Reopening a decision on K1 and editing two occurrences of a CAD block |
 | [Compact storage](storage.md) | How can we read one value without decoding the entire model? | Finding a window label after repacking component tables |
+| [Incremental saves and compaction](incremental-saves.md) | When do row numbers change and how do references stay valid? | Removing K2 and saving two more edits to the width table |
 
 These are OpenAEC design choices informed by the
 [IFCX Core project](https://info.buildingsmart.org/standards/calls-for-participation/ifcx-core-modularisation-call-for-project-sponsorship/)
