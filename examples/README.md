@@ -9,5 +9,18 @@ address the same object by its path.
 2. [Annotation](shared-path/annotation.ifcx) supplies a drawing label.
 
 Read the two documents together and compare the composed data with the
-[expected result](../conformance/). Both attributes use the local
-`example` namespace and are defined inline for this exercise.
+[expected result](../conformance/README.md#shared-path).
+Both attributes use the local `example` namespace and are defined inline
+for this exercise.
+
+## Six piles, two jobs
+
+Use the synthetic [heiwerk.ifcx](https://github.com/OpenAEC-Foundation/ifcx-schema/blob/v2026.52.1/examples/heiwerk.ifcx)
+from schema release `v2026.52.1`. Both supplying and driving the piles
+involve P01 through P06. The two tasks and the driving cost item all
+reference `werk-heien`.
+
+Move P03 from Monday to Tuesday in the `elements` of the two task
+references. Update the task labels to match the new ranges. Leave both
+work objects and cost items intact. Save, reopen and compare the result
+with the [shared work case](../conformance/README.md#reusing-shared-work).

@@ -71,6 +71,29 @@ Give the connection its own identity when someone needs to track it.
 An installation record can link the position to A. An inspection can
 then refer to that installation long after B replaces A.
 
+## Reusing shared domain objects
+
+**Any application that creates shared domain objects should also let
+users select existing ones, regardless of which application created them.**
+This applies to work, materials, quantities and openings.
+
+1. **Find candidates.** Look in the project for objects of the right kind.
+   Show their names, sources and relevant differences. A matching name or
+   set of building elements can suggest a match. Let the author confirm
+   which object they mean.
+2. **Reuse or create.** Keep an existing reference when editing. When the
+   author selects an object, reference its exact path. If the author needs
+   a new independent object, give it its own persistent UUID in a writable
+   layer. Keep it stable when the name or scope changes.
+3. **Keep edits local.** Changing a task or cost item should change its own
+   data and references. Changing the shared object itself is a separate
+   decision. Show which other tasks or cost items may need review.
+
+When independent authors create two objects for the same purpose, keep
+both paths during [composition](layer-composition.md). Reconciling them
+requires an explicit choice. Update the affected references in writable
+layers and flag outstanding references before retiring either object.
+
 ## One project, several hierarchies
 
 Physical parts, tasks and cost items each have their own structure.
@@ -78,18 +101,37 @@ A task can refer directly to a pile. Supplying and driving the same pile
 are different jobs. The pile alone cannot tell an estimator which job
 the planner scheduled.
 
-**Proposal to test.** A task and a cost item can refer to a shared scope of
-work (`Work`) when they describe the same job.
+A task and a cost item can refer to a shared scope of work (`Work`)
+when they describe the same job.
 
 ![A Monday task schedules the work of driving six piles. A cost item prices that same work, which applies to piles P01 through P06.](diagrams/shared-work.svg)
 
-The task and cost item both depend on the work. Neither needs to point
-to the other. Moving the task to Tuesday leaves the work and priced
-quantity unchanged.
+Both the task and the cost item depend on the work. Either the planner
+or the estimator can define it first. The other should be able to select
+it by its existing path. A separate supply item points to the supply work
+even though both jobs involve all six piles.
 
-If the team needs progress per pile, each part can have a path within the
-work. For example, `driving/a` identifies the job of driving pile P01.
-Count the work once, even when both the whole and its parts are visible.
+The [OpenAEC work schema](https://github.com/OpenAEC-Foundation/ifcx-schema/blob/v2026.52.1/parts/work.ifcx)
+defines the full scope in the `elements` field of `openaec::work`.
+A task or cost item can list its own subset in an `openaec::work::reference`
+entry. Omitting `elements` from that entry means the whole scope.
+
+| Driving the piles | Monday task | Tuesday task | Cost item |
+| --- | --- | --- | --- |
+| One task | P01–P06 | — | All six |
+| Split over two days | P01–P03 | P04–P06 | All six |
+| Move P03 to Tuesday | P01–P02 | P03–P06 | All six |
+
+Only the task assignments change. The driving work keeps its path and
+the estimator counts six piles once. If a seventh pile is added to the
+work itself, review both schedule coverage and the priced quantity.
+
+A task split alone needs no new work identity. If the team needs a
+separate progress record for each pile, each part can have its own path
+within the work, such as `driving/a` for P01. Count the work once.
+
+See the [six-pile example](../examples/README.md#six-piles-two-jobs) and
+[expected result](../conformance/README.md#reusing-shared-work).
 
 ## One beam, several representations
 
