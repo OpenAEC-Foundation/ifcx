@@ -12,8 +12,11 @@ pub fn call(texts: &[&str]) -> Result<String, String> {
         ["save_copy", opened, base, ours] => {
             ifcx_save::save_copy(opened, &json("base", base)?, &json("ours", ours)?)
         }
-        ["save_onto", current, opened, base, ours] => {
-            ifcx_save::save_onto(current, opened, &json("base", base)?, &json("ours", ours)?)
+        ["save_onto", current, opened, base, ours, separate] => {
+            let separate: Vec<&str> =
+                serde_json::from_str(separate).map_err(|e| format!("separate: {e}"))?;
+            let (base, ours) = (json("base", base)?, json("ours", ours)?);
+            ifcx_save::save_onto(current, opened, &base, &ours, &separate)
         }
         _ => return Err("There are save, save_copy and save_onto.".into()),
     }

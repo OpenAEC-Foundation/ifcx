@@ -25,6 +25,7 @@ else changed](../architecture/saving-and-merging.md). In every case:
 
 - `opened` is the file as it was opened and `current` is what is there now.
 - `base` and `ours` are what the application writes right after opening and now.
+- `separate` names the attributes whose fields say something each by itself.
 - `result` is the file to save. Compare JSON values. A case with `clash` instead
   must be refused, and names those places.
 

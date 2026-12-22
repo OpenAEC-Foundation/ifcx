@@ -29,8 +29,8 @@ const { save, saveCopy, saveOnto } = await loadSave(readFileSync(join(folder, "i
 const { cases } = JSON.parse(readFileSync(join(folder, "save-and-merge.json"), "utf8"));
 const text = JSON.stringify;
 assert.deepEqual(WebAssembly.Module.imports(new WebAssembly.Module(readFileSync(join(folder, "ifcx-save.wasm")))), [], "it needs nothing around it");
-for (const { name, opened, current, base, ours, result, clash } of cases) {
-  const run = () => saveOnto(text(current), text(opened), text(base), text(ours));
+for (const { name, opened, current, base, ours, separate, result, clash } of cases) {
+  const run = () => saveOnto(text(current), text(opened), text(base), text(ours), separate);
   if (result) assert.deepEqual(JSON.parse(run()), result, name);
   else assert.throws(run, (error) => clash.every((place) => error.message.includes(place)), name);
 }

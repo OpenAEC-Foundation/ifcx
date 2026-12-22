@@ -5,11 +5,11 @@
 //
 // `opened` and `current` are files as text, never through JSON.parse. `base` and `ours` are JSON text too: what the tool
 // would write right after opening, and what it writes now. Every function returns the text to write, and throws an Error
-// with the reason when nothing may be written.
+// with the reason when nothing may be written. `separate` names the attributes whose fields say something each by itself.
 
 /**
  * @param {BufferSource} bytes
- * @returns {Promise<{ save(opened: string, base: string, ours: string): string, saveCopy(opened: string, base: string, ours: string): string, saveOnto(current: string, opened: string, base: string, ours: string): string }>}
+ * @returns {Promise<{ save(opened: string, base: string, ours: string): string, saveCopy(opened: string, base: string, ours: string): string, saveOnto(current: string, opened: string, base: string, ours: string, separate?: string[]): string }>}
  */
 export async function loadSave(bytes) {
   const { instance } = await WebAssembly.instantiate(bytes, {});
@@ -39,6 +39,6 @@ export async function loadSave(bytes) {
   return {
     save: (opened, base, ours) => call("save", opened, base, ours),
     saveCopy: (opened, base, ours) => call("save_copy", opened, base, ours),
-    saveOnto: (current, opened, base, ours) => call("save_onto", current, opened, base, ours),
+    saveOnto: (current, opened, base, ours, separate = []) => call("save_onto", current, opened, base, ours, JSON.stringify(separate)),
   };
 }

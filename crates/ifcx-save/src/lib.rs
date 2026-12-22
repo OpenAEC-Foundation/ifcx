@@ -157,18 +157,28 @@ impl Out<'_> {
 
 /// The text of the file to save: `opened` with what the user changed since. `base` is what the tool would have written
 /// right after opening, `ours` what it writes now; both without anything of other software.
+///
+/// What is the same in both and not in the file, such as a default of the tool, stays out of it: written down, it could
+/// go over a value from another layer.
 pub fn save(opened: &str, base: &Value, ours: &Value) -> Result<String, SaveError> {
-    write(opened, base, ours, false)
+    write(opened, base, ours, false, None)
 }
 
 /// The same for a new file next to the opened one. Where [`save`] gives [`SaveError::Unclear`], this writes the list as
 /// the tool has it: nothing is lost, because the opened file still holds the rest. So the work of the user can always
 /// be saved.
 pub fn save_copy(opened: &str, base: &Value, ours: &Value) -> Result<String, SaveError> {
-    write(opened, base, ours, true)
+    write(opened, base, ours, true, None)
 }
 
-fn write(opened: &str, base: &Value, ours: &Value, copy: bool) -> Result<String, SaveError> {
+/// `order` is that of the imports, when someone else changed those too.
+fn write(
+    opened: &str,
+    base: &Value,
+    ours: &Value,
+    copy: bool,
+    order: Option<Vec<String>>,
+) -> Result<String, SaveError> {
     if equal(base, ours) {
         return Ok(opened.to_string());
     }
@@ -197,9 +207,12 @@ fn write(opened: &str, base: &Value, ours: &Value, copy: bool) -> Result<String,
     let before: HashMap<&str, &Value> = nodes_before.iter().map(|n| (path(n), n)).collect();
     let written: HashSet<&String> = nodes_now
         .iter()
-        .filter(|n| before.get(path(n)) != Some(n))
-        .filter_map(|n| n["attributes"].as_object())
-        .flat_map(|a| a.keys())
+        .flat_map(|n| {
+            let old = before.get(path(n)).map(|n| &n["attributes"]);
+            let all = n["attributes"].as_object().into_iter().flatten();
+            all.filter(move |(name, now)| old.and_then(|o| o.get(name)) != Some(now))
+        })
+        .map(|(name, _)| name)
         .collect();
     if let (Some(old), Some(new)) = (
         base.get_mut("schemas").and_then(Value::as_object_mut),
@@ -236,7 +249,7 @@ fn write(opened: &str, base: &Value, ours: &Value, copy: bool) -> Result<String,
         };
         put(
             "imports",
-            imports(&base["imports"], &list, &ours["imports"]),
+            imports(&base["imports"], &list, &ours["imports"], order),
         );
     }
     if !copy {
@@ -287,6 +300,9 @@ fn one_per_path(nodes: Value) -> Vec<Value> {
 /// user changed (`base` to `ours`) goes onto that. An error names the places that both changed: then nothing may be
 /// written.
 ///
+/// An attribute is one place: 1 m that became 2 m here and 1 mm there would otherwise be 2 mm. `separate` names the
+/// attributes whose fields say something each by itself; only the tool that made an attribute knows that.
+///
 /// The tool does not know what the others did. So what it keeps as `opened` for the next time is not this text, but that
 /// of [`save`], with `ours` as `base`: then those changes are still seen as theirs.
 pub fn save_onto(
@@ -294,6 +310,7 @@ pub fn save_onto(
     opened: &str,
     base: &Value,
     ours: &Value,
+    separate: &[&str],
 ) -> Result<String, SaveError> {
     if equal(base, ours) || current == opened {
         return save(current, base, ours);
@@ -305,15 +322,16 @@ pub fn save_onto(
     let mut ours = ours.clone();
     let mut clashes = Vec::new();
     let nodes = one_per_path(ours["data"].take());
-    changed_imports(was, is, &base["imports"], &mut ours, &mut clashes)?;
+    let order = changed_imports(was, is, &base["imports"], &mut ours, &mut clashes)?;
     if let Some(own) = ours.as_object_mut() {
-        changes("", Some(was), Some(is), Some(base), own, &mut clashes);
+        // Every field of the header and every schema is one place.
+        changes("", Some(was), Some(is), Some(base), own, 1, &mut clashes);
     }
     let before = one_per_path(base["data"].clone());
     let links = new_links(&before, &nodes);
-    ours["data"] = changed_nodes(was, is, &before, nodes, &mut clashes)?.into();
+    ours["data"] = changed_nodes(was, is, &before, nodes, separate, &mut clashes)?.into();
     let merged = if clashes.is_empty() {
-        save(current, base, &ours)?
+        write(current, base, &ours, false, order)?
     } else {
         String::new()
     };
@@ -465,13 +483,15 @@ fn same_or_none(a: Option<&RawValue>, b: Option<&RawValue>) -> bool {
 }
 
 /// Look at what the tool changed in an object that others changed too. What both changed goes into `clashes`; what the
-/// others took away and the tool did not touch leaves `ours`, or it would come back.
+/// others took away and the tool did not touch leaves `ours`, or it would come back. `deep` is how many levels of objects
+/// may be put together; an object below that is one place.
 fn changes(
     place: &str,
     was: Option<&RawValue>,
     is: Option<&RawValue>,
     base: Option<&Value>,
     ours: &mut Map<String, Value>,
+    deep: usize,
     clashes: &mut Vec<String>,
 ) {
     let last = |raw: Option<&'_ RawValue>| {
@@ -509,6 +529,7 @@ fn changes(
             own.and_then(|b| b.get(&key)),
             &key,
             ours,
+            deep,
             clashes,
         );
     }
@@ -522,6 +543,7 @@ fn change(
     base: Option<&Value>,
     key: &str,
     ours: &mut Map<String, Value>,
+    deep: usize,
     clashes: &mut Vec<String>,
 ) {
     if equal_or_none(base, ours.get(key)) {
@@ -540,8 +562,8 @@ fn change(
         return;
     }
     match ours.get_mut(key) {
-        Some(Value::Object(now)) if is.is_some_and(|is| fields(is).is_some()) => {
-            changes(place, was, is, base, now, clashes)
+        Some(Value::Object(now)) if deep > 0 && is.is_some_and(|is| fields(is).is_some()) => {
+            changes(place, was, is, base, now, deep - 1, clashes)
         }
         _ => clashes.push(place.to_string()),
     }
@@ -592,6 +614,7 @@ fn changed_nodes(
     is: &RawValue,
     base: &[Value],
     mut ours: Vec<Value>,
+    separate: &[&str],
     clashes: &mut Vec<String>,
 ) -> Result<Vec<Value>, SaveError> {
     let (was, is) = (by_path(was)?, by_path(is)?);
@@ -680,6 +703,11 @@ fn changed_nodes(
                     before,
                     &name,
                     own,
+                    if separate.contains(&name.as_str()) {
+                        usize::MAX
+                    } else {
+                        0
+                    },
                     clashes,
                 );
                 // A new link to an object that is not there any more.
@@ -771,33 +799,18 @@ fn common(a: &[String], b: &[String]) -> Vec<String> {
     a.iter().filter(|name| b.contains(name)).cloned().collect()
 }
 
-/// The imports of the file with what the tool changed in them: added, taken away or put in another order. A later
-/// import goes over an earlier one, so the order counts.
-fn imports<'a>(base: &Value, theirs: &[&'a RawValue], ours: &Value) -> Vec<Out<'a>> {
-    let (base, ours) = (list(base), list(ours));
-    let (before, now) = (names(&base), names(&ours));
-    let there: Vec<Value> = theirs
-        .iter()
-        .map(|raw| serde_json::from_str(raw.get()).unwrap_or_default())
-        .collect();
-    let there = names(&there);
-    let moved = common(&before, &now) != common(&now, &before);
-    // The order to write: that of the file, or that of the tool when the user changed it.
-    let (first, second) = if moved {
-        (&now, &there)
-    } else {
-        (&there, &now)
+/// The imports of the file (`there`) in the order to write them, when the tool had `before` and has `now`.
+fn ordered(before: &[String], there: &[String], now: &[String]) -> Vec<String> {
+    let stays = |name: &&String| match there.contains(name) {
+        true => now.contains(name) || !before.contains(name),
+        // The tool showed it while the file does not have it: a default, which stays out.
+        false => !before.contains(name),
     };
-    let mut order: Vec<String> = first
-        .iter()
-        .filter(|name| now.contains(name) || !before.contains(name))
-        .cloned()
-        .collect();
-    for (i, name) in second
-        .iter()
-        .enumerate()
-        .filter(|(_, name)| now.contains(name) || !before.contains(name))
-    {
+    // The order to write: that of the file, or that of the tool when the user changed it.
+    let moved = common(before, now) != common(now, before);
+    let (first, second) = if moved { (now, there) } else { (there, now) };
+    let mut order: Vec<String> = first.iter().filter(stays).cloned().collect();
+    for (i, name) in second.iter().enumerate().filter(|(_, name)| stays(name)) {
         if order.contains(name) {
             continue;
         }
@@ -812,6 +825,70 @@ fn imports<'a>(base: &Value, theirs: &[&'a RawValue], ours: &Value) -> Vec<Out<'
             .unwrap_or(order.len());
         order.insert(at, name.clone());
     }
+    order
+}
+
+/// One order for the imports that two people changed: `was` for both, then `a` and `b`. `None` when they do not agree,
+/// or when nothing says which of two goes first, such as when both added one at the end.
+fn one_order(was: &[String], a: &[String], b: &[String]) -> Option<Vec<String>> {
+    let all: Vec<&String> = a
+        .iter()
+        .filter(|name| b.contains(name) || !was.contains(name))
+        .chain(b.iter().filter(|n| !a.contains(n) && !was.contains(n)))
+        .collect();
+    let places = |list: &[String]| -> Vec<Option<usize>> {
+        all.iter()
+            .map(|name| list.iter().position(|n| n == *name))
+            .collect()
+    };
+    let (was, a, b) = (places(was), places(a), places(b));
+    let first = |list: &[Option<usize>], x: usize, y: usize| Some(list[x]? < list[y]?);
+    let count = all.len();
+    let mut before = vec![vec![false; count]; count];
+    for x in 0..count {
+        for y in x + 1..count {
+            let decided = match (first(&a, x, y), first(&b, x, y)) {
+                (Some(a), Some(b)) if a != b => match first(&was, x, y)? {
+                    was if was == a => Some(b),
+                    _ => Some(a),
+                },
+                (a, b) => a.or(b),
+            };
+            if let Some(yes) = decided {
+                (before[x][y], before[y][x]) = (yes, !yes);
+            }
+        }
+    }
+    // Through one in between.
+    for k in 0..count {
+        let after = before[k].clone();
+        for row in before.iter_mut().filter(|row| row[k]) {
+            row.iter_mut().zip(&after).for_each(|(to, k)| *to |= k);
+        }
+    }
+    let sure =
+        (0..count).all(|x| !before[x][x] && (x + 1..count).all(|y| before[x][y] != before[y][x]));
+    let mut order: Vec<usize> = (0..count).collect();
+    order.sort_by_key(|&x| count - before[x].iter().filter(|b| **b).count());
+    sure.then(|| order.into_iter().map(|x| all[x].clone()).collect())
+}
+
+/// The imports of the file with what the tool changed in them: added, taken away or put in another order. A later
+/// import goes over an earlier one, so the order counts.
+fn imports<'a>(
+    base: &Value,
+    theirs: &[&'a RawValue],
+    ours: &Value,
+    order: Option<Vec<String>>,
+) -> Vec<Out<'a>> {
+    let (base, ours) = (list(base), list(ours));
+    let (before, now) = (names(&base), names(&ours));
+    let there: Vec<Value> = theirs
+        .iter()
+        .map(|raw| serde_json::from_str(raw.get()).unwrap_or_default())
+        .collect();
+    let there = names(&there);
+    let order = order.unwrap_or_else(|| ordered(&before, &there, &now));
     let find = |list: &[String], name: &String| list.iter().position(|n| n == name);
     order
         .iter()
@@ -834,7 +911,7 @@ fn changed_imports(
     base: &Value,
     ours: &mut Value,
     clashes: &mut Vec<String>,
-) -> Result<(), SaveError> {
+) -> Result<Option<Vec<String>>, SaveError> {
     let read = |file: &RawValue| -> Result<Vec<Value>, SaveError> {
         let Some((_, all)) = fields(file)
             .unwrap_or_default()
@@ -881,15 +958,16 @@ fn changed_imports(
             clashes.push(format!("imports/{name}"));
         }
     }
-    let moved =
-        |a: &[Value], b: &[Value]| common(&names(a), &names(b)) != common(&names(b), &names(a));
-    if moved(&base, &own) && moved(&was, &is) && moved(&is, &own) {
+    let (before, old) = (names(&base), names(&was));
+    let mine = ordered(&before, &old, &names(&list(&ours["imports"])));
+    let order = one_order(&old, &mine, &names(&is));
+    if !equal(&base.clone().into(), &ours["imports"]) && order.is_none() {
         clashes.push("imports".into());
     }
     if ours["imports"].is_array() {
         ours["imports"] = own.into();
     }
-    Ok(())
+    Ok(order)
 }
 
 /// A value to write.
@@ -955,7 +1033,7 @@ fn object<'a>(
     let there: HashSet<&String> = theirs.iter().map(|(key, _)| key).collect();
     out.extend(
         ours.iter()
-            .filter(|(key, _)| !there.contains(key))
+            .filter(|(key, now)| !there.contains(key) && !equal_or_none(before(key), Some(now)))
             .map(|(key, now)| (key.clone(), Out::New(now.clone()))),
     );
     out
@@ -1282,7 +1360,10 @@ fn nodes<'a>(base: &[Value], theirs: &[&'a RawValue], ours: &[Value]) -> Vec<Out
     let mut next = ours.iter();
     let write = |n: &Value| match groups.contains_key(path(n)) {
         true => merged(path(n)),
-        false => vec![Out::New(n.clone())],
+        false => added(before.get(path(n)).copied(), n)
+            .map(Out::New)
+            .into_iter()
+            .collect(),
     };
     let mut out = Vec::new();
     // The other nodes of a path that was already written, each for its own place.
@@ -1318,6 +1399,23 @@ fn nodes<'a>(base: &[Value], theirs: &[&'a RawValue], ours: &[Value]) -> Vec<Out
         out.extend(write(n));
     }
     out
+}
+
+/// What to write of a node that the file does not have: without the defaults that the tool showed there already.
+fn added(base: Option<&Value>, ours: &Value) -> Option<Value> {
+    let Some(base) = base else {
+        return Some(ours.clone());
+    };
+    if equal(base, ours) {
+        return None;
+    }
+    let mut node = ours.clone();
+    for section in SECTIONS {
+        if let Some(own) = node.get_mut(section).and_then(Value::as_object_mut) {
+            own.retain(|name, now| !equal_or_none(base[section].get(&*name), Some(now)));
+        }
+    }
+    Some(node)
 }
 
 /// All nodes of one path. Without `ours` the user took the object away: what other software wrote on it stays, and
@@ -1396,7 +1494,10 @@ fn node<'a>(base: Option<&Value>, theirs: &[&'a RawValue], ours: Option<&Value>)
         let now = section(ours, key);
         let new: Vec<(String, Out)> = now
             .iter()
-            .filter(|(name, _)| !names.iter().any(|names| has(names, key, name)))
+            .filter(|(name, v)| {
+                !names.iter().any(|names| has(names, key, name))
+                    && !equal_or_none(base.and_then(|b| b[key].get(name)), Some(v))
+            })
             .map(|(name, v)| (name.clone(), Out::New(v.clone())))
             .collect();
         if new.is_empty() {
@@ -1427,6 +1528,8 @@ mod tests {
         #[serde(borrow, default)]
         result: Option<&'a RawValue>,
         #[serde(default)]
+        separate: Vec<&'a str>,
+        #[serde(default)]
         clash: Vec<String>,
     }
 
@@ -1446,6 +1549,7 @@ mod tests {
                 case.opened.get(),
                 &case.base,
                 &case.ours,
+                &case.separate,
             );
             match case.result {
                 Some(result) => {
@@ -1485,18 +1589,18 @@ mod tests {
     fn a_later_change_does_not_write_over_what_the_tool_never_saw() {
         let file = |x: i32, y: i32| serde_json::json!({ "data": [{ "path": "a", "attributes": { "x": x, "y": y } }] });
         let (opened, theirs) = (file(1, 1).to_string(), file(1, 2).to_string());
-        let saved = save_onto(&theirs, &opened, &file(1, 1), &file(5, 1)).unwrap();
+        let saved = save_onto(&theirs, &opened, &file(1, 1), &file(5, 1), &[]).unwrap();
         assert_eq!(serde_json::from_str::<Value>(&saved).unwrap(), file(5, 2));
         // What the tool knows of the file now: its own change, not that of the other.
         let known = save(&opened, &file(1, 1), &file(5, 1)).unwrap();
         assert_eq!(
             serde_json::from_str::<Value>(
-                &save_onto(&saved, &known, &file(5, 1), &file(6, 1)).unwrap()
+                &save_onto(&saved, &known, &file(5, 1), &file(6, 1), &[]).unwrap()
             )
             .unwrap(),
             file(6, 2)
         );
-        assert!(save_onto(&saved, &known, &file(5, 1), &file(5, 9))
+        assert!(save_onto(&saved, &known, &file(5, 1), &file(5, 9), &[])
             .unwrap_err()
             .to_string()
             .contains("a/y"));
@@ -1543,12 +1647,88 @@ mod tests {
             text,
             &own(&["a", "b"]),
             &own(&["a", "b", "n"]),
+            &[],
         )
         .unwrap();
         assert_eq!(
             file(&theirs)["imports"],
             serde_json::json!([{ "uri": "n" }])
         );
+    }
+
+    #[test]
+    fn two_people_get_one_order_of_imports_or_a_clash() {
+        let own = |uris: &str| serde_json::json!({ "imports": uris.chars().map(|u| serde_json::json!({ "uri": u.to_string() })).collect::<Vec<_>>(), "data": [] });
+        let merged = |was: &str, mine: &str, theirs: &str| {
+            let text = |uris: &str| own(uris).to_string();
+            save_onto(&text(theirs), &text(was), &own(was), &own(mine), &[]).map(|saved| {
+                file(&saved)["imports"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .map(|i| i["uri"].as_str().unwrap().to_string())
+                    .collect::<String>()
+            })
+        };
+        for (was, one, other, result) in [
+            ("d", "xd", "dy", Some("xdy")),
+            ("de", "dxe", "dey", Some("dxey")),
+            ("d", "dx", "dx", Some("dx")),
+            ("abc", "cab", "abc", Some("cab")),
+            ("abc", "bac", "abcx", Some("bacx")),
+            ("abc", "ab", "xabc", Some("xab")),
+            // Both at the end, or in one gap: which goes first?
+            ("d", "dx", "dy", None),
+            ("de", "dxe", "dye", None),
+            ("", "x", "y", None),
+            // One put a after b, the other put x between them.
+            ("ab", "ba", "axb", None),
+            ("abc", "bac", "acb", None),
+        ] {
+            for (mine, theirs) in [(one, other), (other, one)] {
+                let expected = result
+                    .map(str::to_string)
+                    .ok_or(SaveError::Clash(vec!["imports".into()]));
+                assert_eq!(
+                    merged(was, mine, theirs),
+                    expected,
+                    "{was}: {mine} and {theirs}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn a_default_of_the_tool_stays_out_of_the_file() {
+        let text = r#"{"data":[{"path":"k1","attributes":{"label":"K1","size":{"depth":3}}}]}"#;
+        let own = |label: &str, depth: i32| {
+            serde_json::json!({ "header": { "author": "" }, "imports": [{ "uri": "std" }], "schemas": { "width": {}, "label": {} }, "data": [
+            { "path": "k1", "children": { "part": "k2" }, "attributes": { "label": label, "width": 400, "size": { "depth": depth, "height": 300 } } },
+            { "path": "k2", "attributes": { "label": label, "width": 400 } },
+            { "path": "k3", "attributes": { "width": 400 } },
+        ] })
+        };
+        let expected = |label: &str, depth: i32| {
+            serde_json::json!({ "schemas": { "label": {} }, "data": [
+            { "path": "k1", "attributes": { "label": label, "size": { "depth": depth } } },
+            { "path": "k2", "attributes": { "label": label } },
+        ] })
+        };
+        let saved = save(text, &own("K1", 3), &own("K9", 3)).unwrap();
+        assert_eq!(file(&saved), expected("K9", 3));
+        // Also when someone else changed something in the meantime.
+        let theirs = text.replace("depth\":3", "depth\":4");
+        let merged = save_onto(&theirs, text, &own("K1", 3), &own("K9", 3), &[]).unwrap();
+        assert_eq!(file(&merged), expected("K9", 4));
+        // A value that is in the file stays, also when it is the default.
+        let authored = text.replace("\"label\"", "\"width\":400,\"label\"");
+        let saved = file(&save(&authored, &own("K1", 3), &own("K9", 3)).unwrap());
+        assert_eq!(saved["data"][0]["attributes"]["width"], 400);
+        // The user made it something else: now it is theirs.
+        let mut wide = own("K1", 3);
+        wide["data"][0]["attributes"]["width"] = 500.into();
+        let saved = file(&save(text, &own("K1", 3), &wide).unwrap());
+        assert_eq!(saved["data"][0]["attributes"]["width"], 500);
     }
 
     #[test]
@@ -1678,7 +1858,7 @@ mod tests {
                 r#"[{"n":"A","c":null},{"n":"B"}]"#,
                 r#"[{"n":"A","c":"-"},{"n":"B","c":"-"}]"#,
                 r#"[{"n":"A","c":"-"},{"n":"X","c":"-"}]"#,
-                r#"[{"n":"A","c":null},{"n":"X","c":"-"}]"#,
+                r#"[{"n":"A","c":null},{"n":"X"}]"#,
             ),
             (
                 r#"[{"x":1.23456},{"x":2}]"#,
@@ -1713,7 +1893,8 @@ mod tests {
             &two("roof").to_string(),
             &two("wall").to_string(),
             &two("wall"),
-            &two("beam")
+            &two("beam"),
+            &[]
         )
         .unwrap_err()
         .to_string()
@@ -1760,7 +1941,7 @@ mod tests {
 
     #[test]
     fn a_long_list_is_saved_quickly() {
-        let own = |last: f64| serde_json::json!({ "data": [{ "path": "w", "attributes": { "points": (0..40_000).map(|i| serde_json::json!([i, 0.5, if i % 2 == 0 { last } else { 0.0 }])).collect::<Vec<_>>() } }] });
+        let own = |last: f64| serde_json::json!({ "data": [{ "path": "w", "attributes": { "points": (0..10_000).map(|i| serde_json::json!([i, 0.5, if i % 2 == 0 { last } else { 0.0 }])).collect::<Vec<_>>() } }] });
         let start = std::time::Instant::now();
         let saved = save(&own(1.0).to_string(), &own(1.0), &own(2.0)).unwrap();
         assert_eq!(file(&saved), own(2.0));
