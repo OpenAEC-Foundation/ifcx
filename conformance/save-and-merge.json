@@ -219,6 +219,30 @@
       "base": { "data": [] },
       "ours": { "data": [{ "path": "K1", "attributes": { "example::width": 400 } }] },
       "result": { "data": [{ "path": "K1", "attributes": { "label": "K1", "example::width": 400 } }] }
+    },
+    {
+      "name": "a default import that the user changed is written",
+      "opened": { "imports": [], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "current": { "imports": [], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "base": { "imports": [{ "uri": "design.ifcx" }], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "ours": { "imports": [{ "uri": "design.ifcx", "integrity": "v2" }], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "result": { "imports": [{ "uri": "design.ifcx", "integrity": "v2" }], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] }
+    },
+    {
+      "name": "the same while someone else changed something",
+      "opened": { "imports": [], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "current": { "imports": [], "data": [{ "path": "K1", "attributes": { "label": "Column 1" } }] },
+      "base": { "imports": [{ "uri": "design.ifcx" }], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "ours": { "imports": [{ "uri": "design.ifcx", "integrity": "v2" }], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "result": { "imports": [{ "uri": "design.ifcx", "integrity": "v2" }], "data": [{ "path": "K1", "attributes": { "label": "Column 1" } }] }
+    },
+    {
+      "name": "a default import that is untouched stays out",
+      "opened": { "imports": [], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "current": { "imports": [], "data": [{ "path": "K1", "attributes": { "label": "Column 1" } }] },
+      "base": { "imports": [{ "uri": "design.ifcx" }], "data": [{ "path": "K1", "attributes": { "label": "K1" } }] },
+      "ours": { "imports": [{ "uri": "design.ifcx" }], "data": [{ "path": "K1", "attributes": { "label": "K1" } }, { "path": "K2" }] },
+      "result": { "imports": [], "data": [{ "path": "K1", "attributes": { "label": "Column 1" } }, { "path": "K2" }] }
     }
   ]
 }

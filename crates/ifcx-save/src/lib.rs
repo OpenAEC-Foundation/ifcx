@@ -569,8 +569,15 @@ fn change(
     }
 }
 
-/// The nodes of a file by path, with every value in them by section and name.
+/// The nodes of a file by path, with every value in them by section and name; a field of the node itself is in [`NODE`].
 type Nodes<'a> = HashMap<String, HashMap<(&'static str, String), &'a RawValue>>;
+
+const NODE: &str = "";
+
+/// Whether this is a field of a node next to its path and its sections.
+fn is_field(key: &str) -> bool {
+    key != "path" && !SECTIONS.contains(&key)
+}
 
 /// The nodes of a file. A path or name that occurs again: the last one counts.
 fn by_path(file: &RawValue) -> Result<Nodes<'_>, SaveError> {
@@ -594,6 +601,11 @@ fn by_path(file: &RawValue) -> Result<Nodes<'_>, SaveError> {
             continue;
         };
         let into = out.entry(path).or_default();
+        into.extend(
+            node.iter()
+                .filter(|(key, _)| is_field(key))
+                .map(|(key, raw)| ((NODE, key.clone()), *raw)),
+        );
         for section in SECTIONS {
             for (_, raw) in node.iter().filter(|(key, _)| key == section) {
                 into.extend(
@@ -665,6 +677,33 @@ fn changed_nodes(
         if gone(&at) {
             clashes.push(at);
             continue;
+        }
+        let old = base.and_then(Value::as_object).into_iter().flatten();
+        let mut fields: Vec<&String> = old.map(|(name, _)| name).collect();
+        let own_fields: Vec<String> = node
+            .as_object()
+            .into_iter()
+            .flatten()
+            .map(|(name, _)| name.clone())
+            .collect();
+        fields.extend(own_fields.iter());
+        fields.retain(|name| is_field(name));
+        fields.sort();
+        fields.dedup();
+        for name in fields {
+            let Some(own) = node.as_object_mut() else {
+                continue;
+            };
+            change(
+                &format!("{at}/{name}"),
+                value(&was, &at, NODE, name).as_deref(),
+                value(&is, &at, NODE, name).as_deref(),
+                base.and_then(|b| b.get(name)),
+                name,
+                own,
+                0,
+                clashes,
+            );
         }
         for section in SECTIONS {
             let old = base.and_then(|b| b[section].as_object());
@@ -751,7 +790,7 @@ fn changed_nodes(
         for (from, names) in &is {
             for ((section, name), raw) in names
                 .iter()
-                .filter(|((section, _), _)| *section != "attributes")
+                .filter(|((section, _), _)| matches!(*section, "children" | "inherits"))
             {
                 let new = !same_or_none(value(&was, from, section, name).as_deref(), Some(raw));
                 if new && serde_json::from_str::<String>(raw.get()).is_ok_and(|to| to == **at) {
@@ -799,12 +838,24 @@ fn common(a: &[String], b: &[String]) -> Vec<String> {
     a.iter().filter(|name| b.contains(name)).cloned().collect()
 }
 
-/// The imports of the file (`there`) in the order to write them, when the tool had `before` and has `now`.
-fn ordered(before: &[String], there: &[String], now: &[String]) -> Vec<String> {
+/// The imports of the file (`there`) in the order to write them, when the tool had `base` and has `ours`.
+fn ordered(base: &[Value], there: &[String], ours: &[Value]) -> Vec<String> {
+    let (before, now): (&[String], &[String]) = (&names(base), &names(ours));
+    // The user changed something in this import, or put it on the other side of another one.
+    let touched = |name: &String| {
+        let place = |list: &[String], name: &String| list.iter().position(|n| n == name);
+        let (Some(was), Some(is)) = (place(before, name), place(now, name)) else {
+            return true;
+        };
+        !equal(&base[was], &ours[is])
+            || before.iter().enumerate().any(|(i, other)| {
+                place(now, other).is_some_and(|other| (i < was) != (other < is) && i != was)
+            })
+    };
     let stays = |name: &&String| match there.contains(name) {
         true => now.contains(name) || !before.contains(name),
-        // The tool showed it while the file does not have it: a default, which stays out.
-        false => !before.contains(name),
+        // The tool showed it while the file does not have it: a default, which stays out until the user touches it.
+        false => touched(name),
     };
     // The order to write: that of the file, or that of the tool when the user changed it.
     let moved = common(before, now) != common(now, before);
@@ -888,7 +939,7 @@ fn imports<'a>(
         .map(|raw| serde_json::from_str(raw.get()).unwrap_or_default())
         .collect();
     let there = names(&there);
-    let order = order.unwrap_or_else(|| ordered(&before, &there, &now));
+    let order = order.unwrap_or_else(|| ordered(&base, &there, &ours));
     let find = |list: &[String], name: &String| list.iter().position(|n| n == name);
     order
         .iter()
@@ -958,8 +1009,8 @@ fn changed_imports(
             clashes.push(format!("imports/{name}"));
         }
     }
-    let (before, old) = (names(&base), names(&was));
-    let mine = ordered(&before, &old, &names(&list(&ours["imports"])));
+    let old = names(&was);
+    let mine = ordered(&base, &old, &list(&ours["imports"]));
     let order = one_order(&old, &mine, &names(&is));
     if !equal(&base.clone().into(), &ours["imports"]) && order.is_none() {
         clashes.push("imports".into());
@@ -1415,6 +1466,9 @@ fn added(base: Option<&Value>, ours: &Value) -> Option<Value> {
             own.retain(|name, now| !equal_or_none(base[section].get(&*name), Some(now)));
         }
     }
+    if let Some(node) = node.as_object_mut() {
+        node.retain(|key, now| !is_field(key) || !equal_or_none(base.get(&*key), Some(now)));
+    }
     Some(node)
 }
 
@@ -1461,8 +1515,18 @@ fn node<'a>(base: Option<&Value>, theirs: &[&'a RawValue], ours: Option<&Value>)
                 .then(|| fields(raw))
                 .flatten()
             else {
-                left[i] |= key != "path" && !SECTIONS.contains(&key.as_str());
-                out[i].push((key.clone(), Out::Kept(raw)));
+                // A field of the node itself, next to its path and its sections.
+                let field = is_field(key);
+                let last = !all[i + 1..].iter().flatten().any(|(name, _)| name == key);
+                let known = |node: Option<&Value>| node.and_then(|n| n.get(key)).cloned();
+                match known(ours) {
+                    Some(now) if field && last => {
+                        out[i].push((key.clone(), value(known(base).as_ref(), raw, &now)))
+                    }
+                    None if field && known(base).is_some() => continue,
+                    _ => out[i].push((key.clone(), Out::Kept(raw))),
+                }
+                left[i] |= field;
                 continue;
             };
             let (before, now) = (section(base, key), section(ours, key));
@@ -1489,6 +1553,12 @@ fn node<'a>(base: Option<&Value>, theirs: &[&'a RawValue], ours: Option<&Value>)
             .filter(|(_, left)| *left)
             .map(|(node, _)| Out::Object(node))
             .collect();
+    }
+    for (key, now) in ours.and_then(Value::as_object).into_iter().flatten() {
+        let there = !is_field(key) || all.iter().flatten().any(|(name, _)| name == key);
+        if !there && !equal_or_none(base.and_then(|b| b.get(key)), Some(now)) {
+            out[0].push((key.clone(), Out::New(now.clone())));
+        }
     }
     for key in SECTIONS {
         let now = section(ours, key);
@@ -1729,6 +1799,68 @@ mod tests {
         wide["data"][0]["attributes"]["width"] = 500.into();
         let saved = file(&save(text, &own("K1", 3), &wide).unwrap());
         assert_eq!(saved["data"][0]["attributes"]["width"], 500);
+    }
+
+    #[test]
+    fn a_field_of_a_node_itself_is_saved_and_merged() {
+        let own = |note: Value| serde_json::json!({ "data": [{ "path": "a", "note": note, "attributes": { "x": 1 } }] });
+        let text = r#"{"data":[{"path":"a","note":"n","other":1.50,"attributes":{"x":1}}]}"#;
+        let saved = save(text, &own("n".into()), &own("m".into())).unwrap();
+        assert!(saved.contains("1.50") && file(&saved)["data"][0]["note"] == "m");
+        let theirs = text.replace("\"n\"", "\"t\"");
+        let clash = save_onto(&theirs, text, &own("n".into()), &own("m".into()), &[]);
+        assert_eq!(clash, Err(SaveError::Clash(vec!["a/note".into()])));
+        // Not in the file yet: only once the user changes it.
+        let without = r#"{"data":[{"path":"a","attributes":{"x":1}}]}"#;
+        let saved = save(without, &own("n".into()), &own("m".into())).unwrap();
+        assert_eq!(file(&saved), own("m".into()));
+        let mut changed = own("n".into());
+        changed["data"][0]["attributes"]["x"] = 2.into();
+        let saved = save(without, &own("n".into()), &changed).unwrap();
+        assert_eq!(file(&saved)["data"][0].get("note"), None);
+    }
+
+    #[test]
+    fn a_default_import_is_written_once_the_user_touches_it() {
+        let own = |imports: Value| serde_json::json!({ "imports": imports, "data": [] });
+        let saved = |theirs: Value, base: Value, ours: Value| {
+            let text = own(theirs).to_string();
+            let saved = save(&text, &own(base.clone()), &own(ours.clone())).unwrap();
+            assert_eq!(saved, save_copy(&text, &own(base), &own(ours)).unwrap());
+            file(&saved)["imports"].clone()
+        };
+        let i = |uri: &str| serde_json::json!({ "uri": uri });
+        let v2 = serde_json::json!({ "uri": "d", "integrity": "v2" });
+        assert_eq!(
+            saved(Value::Array(vec![]), [i("d")].into(), [v2.clone()].into()),
+            Value::from([v2])
+        );
+        // Something else changed: the default stays out.
+        assert_eq!(
+            saved(
+                Value::Array(vec![]),
+                [i("d")].into(),
+                [i("d"), i("n")].into()
+            ),
+            Value::from([i("n")])
+        );
+        // Put behind another one: that says which one counts.
+        assert_eq!(
+            saved(
+                [i("a")].into(),
+                [i("d"), i("a")].into(),
+                [i("a"), i("d")].into()
+            ),
+            Value::from([i("a"), i("d")])
+        );
+        assert_eq!(
+            saved(
+                [i("a"), i("b")].into(),
+                [i("d"), i("a"), i("b")].into(),
+                [i("d"), i("b"), i("a")].into()
+            ),
+            Value::from([i("b"), i("a")])
+        );
     }
 
     #[test]

@@ -29,7 +29,8 @@ every digit of a number. Without a change the file stays the same to the byte.
   `ours`, but not in the file. Changing the label does not write it: it could
   hide the width from the structural layer. A width of 400 mm that is in the file
   stays. Once the user changes a value inside an attribute that the file lacks,
-  the whole attribute is written. Must a default be in the file, for example
+  the whole attribute is written. A default import is written once the user
+  changes something in it or moves it past another import. Must a default be in the file, for example
   when moving an old file to a new layout? Leave it out of `base`.
 - **Give list elements an `id`.** Without one, elements that did not change
   are matched first. An element that changed belongs to the one in the same
