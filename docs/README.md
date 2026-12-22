@@ -12,6 +12,7 @@ To inspect one object across two layers, start with the [example inputs](../exam
    Run `cargo test -p ifcx-core --test shared_path` to check the example.
 
 For a single document, [`Query`](../crates/ifcx-core/src/query.rs) filters entries
-by class, attribute or parent path. Use `parser::to_file` to save a document.
+by class, attribute or parent path. Use `parser::to_file` to write a new document. To save a file you opened, use
+[`save`](../crates/ifcx-save/src/lib.rs): it keeps [everything the application does not know](../architecture/saving-and-merging.md).
 The [round-trip tests](../crates/ifcx-core/tests/roundtrip.rs) show how the
 reader handles unfamiliar fields and explicit nulls.

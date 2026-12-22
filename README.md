@@ -30,10 +30,16 @@ composed object with [the expected result](conformance/shared-path.json).
 
 ## Rust workspace
 
-The [workspace](Cargo.toml) contains one crate, [ifcx-core](crates/ifcx-core/).
-It reads and writes IFCX JSON, filters entries and combines contributions
-at the same path across layers. See the [Rust API guide](docs/README.md)
-for examples.
+The [workspace](Cargo.toml) contains three crates.
+
+- [ifcx-core](crates/ifcx-core/) reads and writes IFCX JSON, filters entries and
+  combines contributions at the same path across layers. See the
+  [Rust API guide](docs/README.md) for examples.
+- [ifcx-save](crates/ifcx-save/) [saves an opened file without losing anything](architecture/saving-and-merging.md)
+  in it. It is also available as `ifcx_core::save`.
+- [ifcx-save-wasm](crates/ifcx-save-wasm/) is that crate for tools in
+  TypeScript, for the browser, a worker and Node. `node crates/ifcx-save-wasm/build.mjs`
+  builds and checks `target/ifcx-save`. Copy that folder to the tool.
 
 Run `cargo test --workspace` from the repository root. To check browser
 compatibility with the WebAssembly target installed, run

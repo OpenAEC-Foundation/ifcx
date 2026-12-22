@@ -1,0 +1,15 @@
+[package]
+name = "ifcx-save-wasm"
+description = "ifcx-save as one small WebAssembly module for tools in TypeScript"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ifcx-save = { path = "../ifcx-save" }
+serde_json = { workspace = true }

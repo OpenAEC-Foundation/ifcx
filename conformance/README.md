@@ -17,3 +17,15 @@ inheritance and schema validation are outside its scope.
 
 Run the [Rust check](../crates/ifcx-core/tests/shared_path.rs) from the
 workspace root with `cargo test -p ifcx-core --test shared_path`.
+
+## Save and merge
+
+[save-and-merge.json](save-and-merge.json) checks [saving onto a file that someone
+else changed](../architecture/saving-and-merging.md). In every case:
+
+- `opened` is the file as it was opened and `current` is what is there now.
+- `base` and `ours` are what the application writes right after opening and now.
+- `result` is the file to save. Compare JSON values. A case with `clash` instead
+  must be refused, and names those places.
+
+Run `cargo test -p ifcx-save` from the workspace root.
