@@ -13,7 +13,7 @@ determines whether a part needs an identity of its own.
 | Connect separate objects | A reference with a role defined by the schema |
 | Track the connection itself | A relationship with its own identity and named endpoints |
 
-A [domain schema](../schemas/README.md) defines each attribute's meaning,
+A [domain schema](https://github.com/OpenAEC-Foundation/ifcx-schema) defines each attribute's meaning,
 its units where relevant, and the role and allowed targets of a reference.
 
 ## Replacing a door closer
