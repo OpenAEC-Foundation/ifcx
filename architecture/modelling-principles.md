@@ -1,7 +1,7 @@
 # Modelling principles
 
-**What should a reference still point to after a change?** The answer
-determines whether a part needs an identity of its own.
+When connecting two objects, ask **which one depends on the other?**
+Then ask **what should the reference still point to after a change?**
 
 ## Choosing what to model
 
@@ -10,11 +10,49 @@ determines whether a part needs an identity of its own.
 | Describe an existing object | An attribute on its path |
 | Identify a part within a whole | A stable key in `children` |
 | Reuse a definition | `inherits` |
-| Connect separate objects | A reference with a role defined by the schema |
+| Express a dependency between objects | A reference in an attribute on the dependent object, pointing to what it uses |
 | Track the connection itself | A relationship with its own identity and named endpoints |
 
 A [domain schema](https://github.com/OpenAEC-Foundation/ifcx-schema) defines each attribute's meaning,
 its units where relevant, and the role and allowed targets of a reference.
+
+## Which way should a reference point?
+
+**Follow the dependency.** If A depends on B, put the reference in an
+attribute on A and point it at B. Ask which object could still be
+recorded independently if the other had never existed.
+
+In the Weka Hills example, two boreholes each record an interval of
+alluvium. The ground model interprets those intervals as a single
+layer. The observations can stand on their own. The interpretation
+depends on both.
+
+```mermaid
+flowchart LR
+    Model["Ground model"] -->|children| Layer["Interpreted alluvium"]
+    B1["Borehole WH_011"] -->|children| O1["Observed interval in WH_011"]
+    B2["Borehole WH_012"] -->|children| O2["Observed interval in WH_012"]
+    Layer -. observations .-> O1
+    Layer -. observations .-> O2
+```
+
+The solid arrows show what belongs to each structure. The dashed arrows
+point to the exact observations used, down to the interval within each
+borehole. In the IFC5 alpha example at `1a63082`, the
+[interpreted layer](https://github.com/buildingSMART/IFC5-development/blob/1a63082ada967c683cfacee2005f8f749c8e1b79/examples/Geotech/WekaHills_GeologyModel.ifcx#L59-L87)
+stores both references in `bsi::ifc::geotechnicalStratum` under
+`observations[].ref`. Their targets are the alluvium intervals in
+[WH_011](https://github.com/buildingSMART/IFC5-development/blob/1a63082ada967c683cfacee2005f8f749c8e1b79/examples/Geotech/WekaHills_GI.ifcx#L59-L76)
+and [WH_012](https://github.com/buildingSMART/IFC5-development/blob/1a63082ada967c683cfacee2005f8f749c8e1b79/examples/Geotech/WekaHills_GI.ifcx#L129-L147).
+
+A second model can interpret the same observations differently without
+editing either borehole. To find the models that use an interval, look
+up incoming references in the composed model. Storing a list of models
+on each interval would require updating the field records every time
+someone creates or retires an interpretation.
+
+If the dependency gives no clear direction, ask who makes the statement
+and define that role in the schema.
 
 ## Replacing a door closer
 
@@ -31,8 +69,9 @@ flowchart LR
     Report["Damage report"] -->|concerns| Old
 ```
 
-A dimension stays attached to the position. The damage report stays
-with A, even if A moves to another door.
+Replacing A with B leaves both references intact. The dimension still
+refers to the position. The damage report still refers to closer A,
+even if A moves to another door.
 
 - Use a **composed path** when the parent and key define the identity.
   A UUID used as a child key still identifies a position within its parent.
@@ -62,7 +101,9 @@ flowchart TD
     Work -->|applies to| Piles["Piles P01 to P06"]
 ```
 
-Moving the task to Tuesday leaves the work and priced quantity unchanged.
+The task and cost item both depend on the work. Neither needs to point
+to the other. Moving the task to Tuesday leaves the work and priced
+quantity unchanged.
 
 If the team needs progress per pile, each part can have a path within the
 work. For example, `driving/a` identifies the job of driving pile P01.

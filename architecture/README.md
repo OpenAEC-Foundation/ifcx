@@ -11,7 +11,7 @@ storage formats and project revisions.
 
 | Topic | Main question | Example |
 | --- | --- | --- |
-| [Modelling principles](modelling-principles.md) | What needs an identity, and how do objects relate? | Replacing a door closer and scheduling pile driving |
+| [Modelling principles](modelling-principles.md) | Which way should a reference point, and what needs its own identity? | Interpreting boreholes, replacing a door closer and scheduling pile driving |
 | [Layer composition](layer-composition.md) | How do separate contributions form one view? | Adding a drawing label to a window |
 | [Storage](storage.md) | What must stay stable when records move? | Finding the same window after rebuilding an index |
 
