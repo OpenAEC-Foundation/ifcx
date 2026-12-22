@@ -27,14 +27,7 @@ alluvium. The ground model interprets those intervals as a single
 layer. The observations can stand on their own. The interpretation
 depends on both.
 
-```mermaid
-flowchart LR
-    Model["Ground model"] -->|children| Layer["Interpreted alluvium"]
-    B1["Borehole WH_011"] -->|children| O1["Observed interval in WH_011"]
-    B2["Borehole WH_012"] -->|children| O2["Observed interval in WH_012"]
-    Layer -. observations .-> O1
-    Layer -. observations .-> O2
-```
+![The interpreted alluvium layer in the ground model references the observed alluvium intervals in boreholes WH_011 and WH_012.](diagrams/boreholes.svg)
 
 The solid arrows show what belongs to each structure. The dashed arrows
 point to the exact observations used, down to the interval within each
@@ -61,13 +54,7 @@ child key `k7` gives the position its address, `door102/k7`. An attribute
 at that path can describe the position on this door without changing the
 type or any other door.
 
-```mermaid
-flowchart LR
-    Door["Door 102"] -->|child k7| Slot["Position door102/k7"]
-    Slot -. previously held .-> Old["Closer A"]
-    Slot -->|now holds| New["Closer B"]
-    Report["Damage report"] -->|concerns| Old
-```
+![Door 102 has a position that previously held closer A and now holds closer B. The damage report still refers to closer A.](diagrams/door-closer.svg)
 
 Replacing A with B leaves both references intact. The dimension still
 refers to the position. The damage report still refers to closer A,
@@ -94,12 +81,7 @@ the planner scheduled.
 **Proposal to test.** A task and a cost item can refer to a shared scope of
 work (`Work`) when they describe the same job.
 
-```mermaid
-flowchart TD
-    Task["Task on Monday"] -->|schedules| Work["Drive six piles"]
-    Cost["Cost item for driving"] -->|prices| Work
-    Work -->|applies to| Piles["Piles P01 to P06"]
-```
+![A Monday task schedules the work of driving six piles. A cost item prices that same work, which applies to piles P01 through P06.](diagrams/shared-work.svg)
 
 The task and cost item both depend on the work. Neither needs to point
 to the other. Moving the task to Tuesday leaves the work and priced

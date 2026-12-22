@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="332" viewBox="0 0 600 332" role="img" aria-labelledby="title description">
+  <title id="title">Replacing a door closer</title>
+  <desc id="description">Door 102 has a position that previously held closer A and now holds closer B. The damage report still refers to closer A.</desc>
+  <style>
+    rect { fill: #f1f5f9; stroke: #8ca0b8; stroke-width: 1.5 }
+    .canvas { fill: #ffffff; stroke: none }
+    .focus { fill: #dcf7ed; stroke: #148568; stroke-width: 2 }
+    text { font: bold 21px Arial, sans-serif; fill: #172f49; text-anchor: middle }
+    .small, .label { font: 18px Arial, sans-serif; fill: #374e67 }
+    .edge { stroke: #506782; stroke-width: 2.2; fill: none; marker-end: url(#arrow) }
+    .dashed { stroke-dasharray: 6 5 }
+    .tip { fill: #506782 }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #192737; stroke: #67809b }
+      .canvas { fill: #0d1117 }
+      .focus { fill: #113d36; stroke: #4dd8ad }
+      text { fill: #f0f6fc }
+      .small, .label { fill: #c6d6e8 }
+      .edge { stroke: #a4bbd3 }
+      .tip { fill: #a4bbd3 }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path class="tip" d="M0 0 L12 6 L0 12 Z"/>
+    </marker>
+  </defs>
+  <rect class="canvas" width="600" height="332" rx="14"/>
+  <rect x="37" y="16" width="228" height="54" rx="10"/>
+  <rect x="37" y="132" width="228" height="74" rx="10" class="focus"/>
+  <rect x="335" y="152" width="228" height="54" rx="10"/>
+  <rect x="37" y="262" width="228" height="54" rx="10"/>
+  <rect x="335" y="262" width="228" height="54" rx="10"/>
+  <text x="151" y="50">Door 102</text>
+  <text x="151" y="160" class="small">Position</text>
+  <text x="151" y="187">door102/k7</text>
+  <text x="449" y="186">Damage report</text>
+  <text x="151" y="296">Closer B</text>
+  <text x="449" y="296">Closer A</text>
+  <path class="edge" d="M151 71 V129"/>
+  <path class="edge" d="M125 207 V259"/>
+  <path class="edge" d="M475 207 V259"/>
+  <path class="edge dashed" d="M210 207 V219 Q210 228 219 228 H381 Q390 228 390 237 V259"/>
+  <text class="label" x="202" y="106">child k7</text>
+  <text class="label" x="68" y="251">now holds</text>
+  <text class="label" x="532" y="251">concerns</text>
+  <text class="label" x="300" y="251">previously held</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="374" viewBox="0 0 600 374" role="img" aria-labelledby="title description">
+  <title id="title">Borehole observations and the ground model</title>
+  <desc id="description">The interpreted alluvium layer in the ground model references the observed alluvium intervals in boreholes WH_011 and WH_012.</desc>
+  <style>
+    rect { fill: #f1f5f9; stroke: #8ca0b8; stroke-width: 1.5 }
+    .canvas { fill: #ffffff; stroke: none }
+    .focus { fill: #dcf7ed; stroke: #148568; stroke-width: 2 }
+    text { font: bold 21px Arial, sans-serif; fill: #172f49; text-anchor: middle }
+    .small, .label { font: 18px Arial, sans-serif; fill: #374e67 }
+    .edge { stroke: #506782; stroke-width: 2.2; fill: none; marker-end: url(#arrow) }
+    .dashed { stroke-dasharray: 6 5 }
+    .tip { fill: #506782 }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #192737; stroke: #67809b }
+      .canvas { fill: #0d1117 }
+      .focus { fill: #113d36; stroke: #4dd8ad }
+      text { fill: #f0f6fc }
+      .small, .label { fill: #c6d6e8 }
+      .edge { stroke: #a4bbd3 }
+      .tip { fill: #a4bbd3 }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path class="tip" d="M0 0 L12 6 L0 12 Z"/>
+    </marker>
+  </defs>
+  <rect class="canvas" width="600" height="374" rx="14"/>
+  <rect x="197" y="16" width="206" height="54" rx="10"/>
+  <rect x="18" y="130" width="176" height="74" rx="10"/>
+  <rect x="212" y="130" width="176" height="74" rx="10" class="focus"/>
+  <rect x="406" y="130" width="176" height="74" rx="10"/>
+  <rect x="18" y="284" width="176" height="74" rx="10"/>
+  <rect x="406" y="284" width="176" height="74" rx="10"/>
+  <text x="300" y="50">Ground model</text>
+  <text x="106" y="158" class="small">Borehole</text>
+  <text x="106" y="185">WH_011</text>
+  <text x="300" y="158" class="small">Interpreted</text>
+  <text x="300" y="185">Alluvium</text>
+  <text x="494" y="158" class="small">Borehole</text>
+  <text x="494" y="185">WH_012</text>
+  <text x="106" y="312" class="small">Observed</text>
+  <text x="106" y="339">Alluvium</text>
+  <text x="494" y="312" class="small">Observed</text>
+  <text x="494" y="339">Alluvium</text>
+  <path class="edge" d="M300 71 V127"/>
+  <path class="edge" d="M60 205 V281"/>
+  <path class="edge" d="M540 205 V281"/>
+  <path class="edge dashed" d="M258 205 V219 Q258 229 248 229 H162 Q152 229 152 239 V281"/>
+  <path class="edge dashed" d="M342 205 V219 Q342 229 352 229 H438 Q448 229 448 239 V281"/>
+  <text class="label" x="351" y="106">children</text>
+  <text class="label" x="106" y="265">children</text>
+  <text class="label" x="494" y="265">children</text>
+  <text class="label" x="300" y="252">observations</text>
+</svg>

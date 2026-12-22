@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340" role="img" aria-labelledby="title description">
+  <title id="title">Scheduling and pricing the same work</title>
+  <desc id="description">A Monday task schedules the work of driving six piles. A cost item prices that same work, which applies to piles P01 through P06.</desc>
+  <style>
+    rect { fill: #f1f5f9; stroke: #8ca0b8; stroke-width: 1.5 }
+    .canvas { fill: #ffffff; stroke: none }
+    .focus { fill: #dcf7ed; stroke: #148568; stroke-width: 2 }
+    text { font: bold 21px Arial, sans-serif; fill: #172f49; text-anchor: middle }
+    .small, .label { font: 18px Arial, sans-serif; fill: #374e67 }
+    .edge { stroke: #506782; stroke-width: 2.2; fill: none; marker-end: url(#arrow) }
+    .dashed { stroke-dasharray: 6 5 }
+    .tip { fill: #506782 }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #192737; stroke: #67809b }
+      .canvas { fill: #0d1117 }
+      .focus { fill: #113d36; stroke: #4dd8ad }
+      text { fill: #f0f6fc }
+      .small, .label { fill: #c6d6e8 }
+      .edge { stroke: #a4bbd3 }
+      .tip { fill: #a4bbd3 }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path class="tip" d="M0 0 L12 6 L0 12 Z"/>
+    </marker>
+  </defs>
+  <rect class="canvas" width="600" height="340" rx="14"/>
+  <rect x="26" y="16" width="250" height="74" rx="10"/>
+  <rect x="324" y="16" width="250" height="74" rx="10"/>
+  <rect x="148" y="146" width="304" height="74" rx="10" class="focus"/>
+  <rect x="148" y="270" width="304" height="54" rx="10"/>
+  <text x="151" y="44" class="small">Task</text>
+  <text x="151" y="71">Monday</text>
+  <text x="449" y="44" class="small">Cost item</text>
+  <text x="449" y="71">Pile driving</text>
+  <text x="300" y="174" class="small">Work</text>
+  <text x="300" y="201">Drive six piles</text>
+  <text x="300" y="304">Piles P01 to P06</text>
+  <path class="edge" d="M204 91 V143"/>
+  <path class="edge" d="M396 91 V143"/>
+  <path class="edge" d="M300 221 V267"/>
+  <text class="label" x="142" y="123">schedules</text>
+  <text class="label" x="442" y="123">prices</text>
+  <text class="label" x="355" y="250">applies to</text>
+</svg>
