@@ -1464,6 +1464,24 @@ mod tests {
     }
 
     #[test]
+    fn data_of_other_software_stays_at_every_level() {
+        let text = include_str!("../../../conformance/unknown-data.ifcx");
+        let tool = |price: f64| serde_json::json!({ "data": [{ "path": "lijn-7", "attributes": { "acme::cost": { "price": price } } }] });
+        assert_eq!(save(text, &tool(12.5), &tool(12.5)).unwrap(), text);
+        let saved = save(text, &tool(12.5), &tool(13.5)).unwrap();
+        let json = |text: &str| serde_json::from_str::<Value>(text).unwrap();
+        assert_eq!(json(&saved), json(&text.replace("12.5", "13.5")));
+        for digits in [
+            "9007199254740993123",
+            "0.1234567890123456789012345",
+            "1.50",
+            "2.0",
+        ] {
+            assert!(saved.contains(digits), "{digits}");
+        }
+    }
+
+    #[test]
     fn a_later_change_does_not_write_over_what_the_tool_never_saw() {
         let file = |x: i32, y: i32| serde_json::json!({ "data": [{ "path": "a", "attributes": { "x": x, "y": y } }] });
         let (opened, theirs) = (file(1, 1).to_string(), file(1, 2).to_string());

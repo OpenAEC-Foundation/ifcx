@@ -19,7 +19,7 @@ if (!process.argv[2]) {
   mkdirSync(folder, { recursive: true });
   copyFileSync(join(root, "target/wasm32-unknown-unknown/release/ifcx_save_wasm.wasm"), join(folder, "ifcx-save.wasm"));
   copyFileSync(join(root, "crates/ifcx-save-wasm/ifcx-save.mjs"), join(folder, "ifcx-save.mjs"));
-  copyFileSync(join(root, "conformance/save-and-merge.json"), join(folder, "save-and-merge.json"));
+  for (const name of ["save-and-merge.json", "unknown-data.ifcx"]) copyFileSync(join(root, "conformance", name), join(folder, name));
   const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
   writeFileSync(join(folder, "SOURCE"), `OpenAEC-Foundation/ifcx ${git("rev-parse", "HEAD")}${git("status", "--porcelain", "crates") ? " with local changes" : ""}\n`);
 }
@@ -41,6 +41,10 @@ assert.equal(save(file, node(1), node(1)), file);
 const saved = save(file, node(1), node(2));
 assert.ok(saved.startsWith("\ufeff") && saved.includes("9007199254740993123") && saved.includes("1.50") && saved.includes("é €") && saved.includes('"x": 2'));
 assert.throws(() => save("no", node(1), node(2)), /IFCX/);
+const others = readFileSync(join(folder, "unknown-data.ifcx"), "utf8");
+const price = (price) => text({ data: [{ path: "lijn-7", attributes: { "acme::cost": { price } } }] });
+assert.equal(save(others, price(12.5), price(12.5)), others);
+assert.deepEqual(JSON.parse(save(others, price(12.5), price(13.5))), JSON.parse(others.replace("12.5", "13.5")));
 const list = (items) => text({ data: [{ path: "a", attributes: { list: items } }] });
 const unclear = [list([{ n: 1, unknown: 1 }, { n: 2, unknown: 2 }]), list([{ n: 1 }, { n: 2 }]), list([{ n: 3 }])];
 assert.throws(() => save(...unclear), /a\/list/);

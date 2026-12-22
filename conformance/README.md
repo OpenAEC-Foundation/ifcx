@@ -28,4 +28,8 @@ else changed](../architecture/saving-and-merging.md). In every case:
 - `result` is the file to save. Compare JSON values. A case with `clash` instead
   must be refused, and names those places.
 
+[unknown-data.ifcx](unknown-data.ifcx) is a file with data of other software at every
+level, long numbers and one path in two nodes. Open it in an application and save it without
+a change: it must stay the same to the byte. After a change only that value differs.
+
 Run `cargo test -p ifcx-save` from the workspace root.
