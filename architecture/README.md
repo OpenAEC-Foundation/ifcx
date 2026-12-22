@@ -13,7 +13,8 @@ storage formats and project revisions.
 | --- | --- | --- |
 | [Modelling principles](modelling-principles.md) | Which way should a reference point, and what needs its own identity? | Interpreting boreholes, replacing a door closer and scheduling pile driving |
 | [Structural analysis](structural-analysis.md) | How can a solver refine its mesh without changing the building? | One physical beam, one analytical member and four finite elements |
-| [Layer composition](layer-composition.md) | How do separate contributions form one view? | Adding a drawing label to a window |
+| [Layer composition](layer-composition.md) | Which contributions form a view and which overrides require review? | Sharing a structural subproject between two views |
+| [Federation and version control](federation-and-version-control.md) | Why can a decision need review when the composed model looks unchanged? | Following column K1 through four revisions |
 | [Storage](storage.md) | What must stay stable when records move? | Finding the same window after rebuilding an index |
 
 These are OpenAEC design choices informed by the
@@ -25,9 +26,9 @@ and the [IFC5 alpha node model at 1a63082](https://github.com/buildingSMART/IFC5
 | Topic | Starting question |
 | --- | --- |
 | Shared schemas | When should two disciplines share a definition, and how can it evolve without breaking existing files? |
-| Validation | Which checks apply to a single contribution and which require the composed model? |
-| Project references | How can a reader locate the right contribution when a project spans several files? |
-| Variants and history | How can a team compare alternatives within a revision and recover the exact model it issued? |
+| Validation | How should a schema express which disagreements require review? |
+| Project references | How should a reader handle repeated imports and unavailable external sources? |
+| Variants and history | When should a design alternative use a separate view, a branch or both? |
 
 ## When to revisit a principle
 

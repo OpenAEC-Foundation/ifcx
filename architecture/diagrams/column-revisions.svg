@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="340" viewBox="0 0 620 340" role="img" aria-labelledby="title description">
+  <title id="title">Column K1 across four revisions</title>
+  <desc id="description">K1 across four revisions. The structural width rises from 400 to 450 mm in R4. The decisions layer still supplies 375 mm, so the model stays at 375 mm and the decision needs review.</desc>
+  <style>
+    .canvas { fill: #fff }
+    text { font: 18px Arial, sans-serif; fill: #243c56; text-anchor: middle }
+    .bold { font-weight: bold }
+    .start { text-anchor: start }
+    .box { fill: #f1f5f9; stroke: #8ca0b8; stroke-width: 1.4 }
+    .source { fill: #deedff; stroke: #5282b7; stroke-width: 1.5 }
+    .result { fill: #dcf7ed; stroke: #148568; stroke-width: 1.5 }
+    .warn { fill: #fff0cc; stroke: #bd781b; stroke-width: 1.5 }
+    .edge { stroke: #506782; stroke-width: 2; fill: none; marker-end: url(#arrow) }
+    .rule { stroke: #adbdcd; stroke-width: 1 }
+    .tip { fill: #506782 }
+    @media (prefers-color-scheme: dark) {
+      .canvas { fill: #0d1117 }
+      text { fill: #f0f6fc }
+      .box { fill: #192737; stroke: #67809b }
+      .source { fill: #192f4a; stroke: #82bfff }
+      .result { fill: #113d36; stroke: #4dd8ad }
+      .warn { fill: #46330f; stroke: #e4ad55 }
+      .edge { stroke: #a4bbd3 }
+      .rule { stroke: #48607b }
+      .tip { fill: #a4bbd3 }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path class="tip" d="M0 0 L12 6 L0 12 Z"/>
+    </marker>
+  </defs>
+  <rect class="canvas" width="620" height="340" rx="14"/>
+  <text class="bold start" x="20" y="33">K1 width (mm)</text>
+  <text x="366" y="33">Project revisions</text>
+  <path class="edge" d="M452 27H590"/>
+  <rect class="source" x="14" y="136" width="592" height="43" rx="8"/>
+  <rect class="warn" x="497" y="137" width="106" height="41" rx="7"/>
+  <rect class="result" x="14" y="232" width="592" height="44" rx="8"/>
+  <rect class="warn" x="497" y="285" width="106" height="39" rx="7"/>
+  <path class="rule" d="M14 85H606 M14 226H606"/>
+  <path class="edge" d="M28 103V209"/>
+  <g class="bold">
+    <text class="start" x="44" y="71">Layer order</text>
+    <text x="214" y="71">R1</text>
+    <text x="326" y="71">R2</text>
+    <text x="438" y="71">R3</text>
+    <text x="550" y="71">R4</text>
+  </g>
+  <g>
+    <text class="start" x="44" y="118">Architecture</text>
+    <text x="214" y="118">300</text>
+    <text x="326" y="118">350</text>
+    <text x="438" y="118">350</text>
+    <text x="550" y="118">350</text>
+  </g>
+  <g>
+    <text class="start" x="44" y="164">Structure</text>
+    <text x="214" y="164">—</text>
+    <text x="326" y="164">400</text>
+    <text x="438" y="164">400</text>
+    <text x="550" y="164">450</text>
+  </g>
+  <g>
+    <text class="start" x="44" y="211">Decisions</text>
+    <text x="214" y="211">—</text>
+    <text x="326" y="211">—</text>
+    <text x="438" y="211">375</text>
+    <text x="550" y="211">375</text>
+  </g>
+  <g class="bold">
+    <text class="start" x="44" y="261">Model</text>
+    <text x="214" y="261">300</text>
+    <text x="326" y="261">400</text>
+    <text x="438" y="261">375</text>
+    <text x="550" y="261">375</text>
+  </g>
+  <g>
+    <text class="start" x="44" y="311">Review</text>
+    <text x="214" y="311">None</text>
+    <text x="326" y="311">Open</text>
+    <text x="438" y="311">Agreed</text>
+    <text x="550" y="311">Reopen</text>
+  </g>
+</svg>

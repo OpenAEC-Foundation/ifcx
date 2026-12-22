@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="358" viewBox="0 0 620 358" role="img" aria-labelledby="title description">
+  <title id="title">One merge and one federation</title>
+  <desc id="description">Two branches of one structural layer merge into a new revision. In a federation, the architectural, structural and decision layers remain separate.</desc>
+  <style>
+    .canvas { fill: #fff }
+    text { font: 18px Arial, sans-serif; fill: #243c56; text-anchor: middle }
+    .bold { font-weight: bold }
+    .start { text-anchor: start }
+    .box { fill: #f1f5f9; stroke: #8ca0b8; stroke-width: 1.4 }
+    .source { fill: #deedff; stroke: #5282b7; stroke-width: 1.5 }
+    .result { fill: #dcf7ed; stroke: #148568; stroke-width: 1.5 }
+    .warn { fill: #fff0cc; stroke: #bd781b; stroke-width: 1.5 }
+    .edge { stroke: #506782; stroke-width: 2; fill: none; marker-end: url(#arrow) }
+    .rule { stroke: #adbdcd; stroke-width: 1 }
+    .tip { fill: #506782 }
+    @media (prefers-color-scheme: dark) {
+      .canvas { fill: #0d1117 }
+      text { fill: #f0f6fc }
+      .box { fill: #192737; stroke: #67809b }
+      .source { fill: #192f4a; stroke: #82bfff }
+      .result { fill: #113d36; stroke: #4dd8ad }
+      .warn { fill: #46330f; stroke: #e4ad55 }
+      .edge { stroke: #a4bbd3 }
+      .rule { stroke: #48607b }
+      .tip { fill: #a4bbd3 }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path class="tip" d="M0 0 L12 6 L0 12 Z"/>
+    </marker>
+  </defs>
+  <rect class="canvas" width="620" height="358" rx="14"/>
+  <text class="bold" x="154" y="31">Git · one layer</text>
+  <text class="bold" x="466" y="31">IFCX · three layers</text>
+  <path class="rule" d="M310 16V340"/>
+  <rect class="box" x="42" y="52" width="224" height="68" rx="8"/>
+  <text x="154" y="78">Common base</text>
+  <text class="bold" x="154" y="104">300 mm</text>
+  <path class="edge" d="M154 121V136H82V150"/>
+  <path class="edge" d="M154 121V136H226V150"/>
+  <rect class="source" x="18" y="154" width="128" height="68" rx="8"/>
+  <text x="82" y="180">Branch A</text>
+  <text class="bold" x="82" y="206">350 mm</text>
+  <rect class="source" x="162" y="154" width="128" height="68" rx="8"/>
+  <text x="226" y="180">Branch B</text>
+  <text class="bold" x="226" y="206">400 mm</text>
+  <path class="edge" d="M82 223V263"/>
+  <path class="edge" d="M226 223V263"/>
+  <rect class="result" x="42" y="267" width="224" height="68" rx="8"/>
+  <text x="154" y="293">Merged revision</text>
+  <text class="bold" x="154" y="319">375 mm</text>
+  <rect class="source" x="334" y="52" width="256" height="44" rx="8"/>
+  <text x="462" y="80">Architecture · 350 mm</text>
+  <rect class="source" x="334" y="108" width="256" height="44" rx="8"/>
+  <text x="462" y="136">Structure · 400 mm</text>
+  <rect class="source" x="334" y="164" width="256" height="44" rx="8"/>
+  <text x="462" y="192">Decisions · 375 mm</text>
+  <path class="edge" d="M462 209V263"/>
+  <text x="525" y="242">compose</text>
+  <rect class="result" x="334" y="267" width="256" height="68" rx="8"/>
+  <text x="462" y="293">Composed view</text>
+  <text class="bold" x="462" y="319">375 mm</text>
+</svg>
