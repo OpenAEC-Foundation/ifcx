@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="374" viewBox="0 0 600 374" role="img" aria-labelledby="title description">
+  <title id="title">From beam to member to mesh</title>
+  <desc id="description">The four finite elements refer to member S7. S7 refers to physical beam B12.</desc>
+  <style>
+    .canvas, circle { fill: #ffffff }
+    text { font: bold 21px Arial, sans-serif; fill: #172f49 }
+    .note { font: 18px Arial, sans-serif; fill: #374e67 }
+    .center { text-anchor: middle }
+    .beam { fill: #dceafa; stroke: #285d98; stroke-width: 2 }
+    .column { fill: #f1f5f9; stroke: #8ca0b8; stroke-width: 1.5 }
+    .axis { stroke: #148568; stroke-width: 4 }
+    .mesh { stroke: #9c601f; stroke-width: 4 }
+    .guide { fill: none; stroke: #506782; stroke-width: 2; stroke-linejoin: round }
+    @media (prefers-color-scheme: dark) {
+      .canvas, circle { fill: #0d1117 }
+      text { fill: #f0f6fc }
+      .note { fill: #c6d6e8 }
+      .beam { fill: #192f4a; stroke: #82bfff }
+      .column { fill: #192737; stroke: #67809b }
+      .axis { stroke: #4dd8ad }
+      .mesh { stroke: #f2b671 }
+      .guide { stroke: #a4bbd3 }
+    }
+  </style>
+  <rect class="canvas" width="600" height="374" rx="14"/>
+  <text x="20" y="46">Building</text>
+  <text class="note" x="20" y="73">Beam B12</text>
+  <path class="column" d="M178 66h24v30h-24z M538 66h24v30h-24z"/>
+  <path class="beam" d="M166 24h408v42H166z M166 30h408 M166 60h408"/>
+  <path class="guide" d="M370 151V81m-8 9 8-9 8 9"/>
+  <text class="note" x="385" y="122">represents</text>
+  <text x="20" y="181">Analysis</text>
+  <text class="note" x="20" y="208">Member S7</text>
+  <text class="note center" x="190" y="158">N1</text>
+  <text class="note center" x="550" y="158">N2</text>
+  <path class="axis" d="M190 180H550"/>
+  <path class="guide" d="M190 186l-15 22h30z M172 212h36 M550 186l-15 22h30z M532 219h36"/>
+  <circle class="axis" cx="190" cy="180" r="6"/>
+  <circle class="axis" cx="550" cy="180" r="6"/>
+  <circle class="guide" cx="543" cy="214" r="3"/>
+  <circle class="guide" cx="557" cy="214" r="3"/>
+  <path class="guide" d="M370 282V196m-8 9 8-9 8 9"/>
+  <text class="note" x="385" y="248">subdivides</text>
+  <text x="20" y="309">FEM mesh</text>
+  <text class="note" x="20" y="336">4 elements</text>
+  <path class="mesh" d="M190 307H550"/>
+  <circle class="mesh" cx="190" cy="307" r="6"/>
+  <circle class="mesh" cx="280" cy="307" r="6"/>
+  <circle class="mesh" cx="370" cy="307" r="6"/>
+  <circle class="mesh" cx="460" cy="307" r="6"/>
+  <circle class="mesh" cx="550" cy="307" r="6"/>
+  <g class="center">
+    <text class="note" x="235" y="346">E1</text>
+    <text class="note" x="325" y="346">E2</text>
+    <text class="note" x="415" y="346">E3</text>
+    <text class="note" x="505" y="346">E4</text>
+  </g>
+</svg>

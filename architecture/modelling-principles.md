@@ -91,6 +91,13 @@ If the team needs progress per pile, each part can have a path within the
 work. For example, `driving/a` identifies the job of driving pile P01.
 Count the work once, even when both the whole and its parts are visible.
 
+## One beam, several representations
+
+A physical beam, an analytical member and a set of finite elements can
+all describe the same span. They change independently. The
+[structural analysis example](structural-analysis.md) shows where the
+references go and what to review when a column moves.
+
 ## Open questions
 
 - When copying an assembly, which references should point to new objects

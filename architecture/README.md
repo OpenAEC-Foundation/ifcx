@@ -12,6 +12,7 @@ storage formats and project revisions.
 | Topic | Main question | Example |
 | --- | --- | --- |
 | [Modelling principles](modelling-principles.md) | Which way should a reference point, and what needs its own identity? | Interpreting boreholes, replacing a door closer and scheduling pile driving |
+| [Structural analysis](structural-analysis.md) | How can a solver refine its mesh without changing the building? | One physical beam, one analytical member and four finite elements |
 | [Layer composition](layer-composition.md) | How do separate contributions form one view? | Adding a drawing label to a window |
 | [Storage](storage.md) | What must stay stable when records move? | Finding the same window after rebuilding an index |
 
