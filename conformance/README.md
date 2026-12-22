@@ -3,6 +3,25 @@
 Each case pairs small inputs with an expected result that can be checked
 independently of a programming language.
 
+## Reusing shared work
+
+After the [six-pile edit](../examples/README.md#six-piles-two-jobs),
+check the following entries in `openaec::work::reference`.
+
+| Path | `work` | `elements` |
+| --- | --- | --- |
+| `taak-heien-1` | `werk-heien` | `paal-01`, `paal-02` |
+| `taak-heien-2` | `werk-heien` | `paal-03`, `paal-04`, `paal-05`, `paal-06` |
+| `post-heien` | `werk-heien` | Omitted |
+| `post-leveren` | `werk-leveren` | Omitted |
+
+Both original work objects still cover all six piles. Each pile occurs
+in exactly one of the two driving tasks. The driving item still prices
+six piles at the example rate of EUR 250 each, totalling EUR 1,500.
+The [reuse check](../architecture/modelling-principles.md#reusing-shared-domain-objects)
+fails if the edit creates a third work object, merges supply with driving
+or changes the priced quantity.
+
 ## Shared path
 
 Compose [base.ifcx](../examples/shared-path/base.ifcx) and
