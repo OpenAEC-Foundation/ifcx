@@ -30,10 +30,13 @@ composed object with [the expected result](conformance/shared-path.json).
 
 ## Rust workspace
 
-The [workspace](Cargo.toml) contains one crate, [ifcx-core](crates/ifcx-core/).
-It reads and writes IFCX JSON, filters entries and combines contributions
-at the same path across layers. See the [Rust API guide](docs/README.md)
-for examples.
+Use [ifcx-core](crates/ifcx-core/) to parse and write IFCX JSON, query entries
+and combine contributions at shared paths. Use [ifcx-api](crates/ifcx-api/)
+for [project sessions](architecture/project-api.md) that track the source of
+a value and apply a batch of edits to one chosen layer.
+
+Try `cargo run -p ifcx-api --example pile_driving` to move one pile between
+tasks while preserving the cost item. See the [Rust API guide](docs/README.md).
 
 Run `cargo test --workspace` from the repository root. To check browser
 compatibility with the WebAssembly target installed, run

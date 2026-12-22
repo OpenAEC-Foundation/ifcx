@@ -22,6 +22,19 @@ The [reuse check](../architecture/modelling-principles.md#reusing-shared-domain-
 fails if the edit creates a third work object, merges supply with driving
 or changes the priced quantity.
 
+## Project edit
+
+Open the [layered example](../examples/README.md#move-p03-in-a-layered-project)
+and allow edits only to planning. Move P03 to Tuesday and update both task
+names in one batch. Before applying the batch, the project must still show
+the original allocation. After applying it, reopen the planning source and
+compare its `data` with [project-edit.json](project-edit.json) as JSON values.
+
+The entry, work and cost sources must be unchanged. The estimator still sees
+the six-pile item at EUR 1,500. An intervening change to the same planning
+source must reject the entire stale batch. Run `cargo test -p ifcx-api` to
+check the [session rules](../crates/ifcx-api/tests/session.rs) and wrapper.
+
 ## Shared path
 
 Compose [base.ifcx](../examples/shared-path/base.ifcx) and

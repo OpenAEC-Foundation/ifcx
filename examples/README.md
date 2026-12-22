@@ -24,3 +24,16 @@ Move P03 from Monday to Tuesday in the `elements` of the two task
 references. Update the task labels to match the new ranges. Leave both
 work objects and cost items intact. Save, reopen and compare the result
 with the [shared work case](../conformance/README.md#reusing-shared-work).
+
+## Move P03 in a layered project
+
+[project.ifcx](project-edit/project.ifcx) imports [work](project-edit/work.ifcx),
+[planning](project-edit/planning.ifcx) and [costs](project-edit/costs.ifcx)
+in that order. This small synthetic adaptation of the
+[six-pile example](#six-piles-two-jobs) keeps just the records for the edit.
+Schema definitions and the original project hierarchy are omitted. All
+prices and dates are illustrative.
+
+Run `cargo run -p ifcx-api --example pile_driving`. The
+[example wrapper](../crates/ifcx-api/examples/pile_driving.rs) changes both
+tasks together and checks the [reopened source](../conformance/README.md#project-edit).

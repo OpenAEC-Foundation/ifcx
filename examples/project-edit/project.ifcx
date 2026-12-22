@@ -1,0 +1,18 @@
+{
+  "header": {
+    "id": "urn:example:heiwerk:project",
+    "ifcxVersion": "ifcx_alpha"
+  },
+  "imports": [
+    {
+      "uri": "work.ifcx"
+    },
+    {
+      "uri": "planning.ifcx"
+    },
+    {
+      "uri": "costs.ifcx"
+    }
+  ],
+  "data": []
+}

@@ -1,0 +1,18 @@
+[package]
+name = "ifcx-api"
+description = "Source-aware project views and single-layer attribute edits for IFCX"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+ifcx-core = { path = "../ifcx-core" }
+serde_json.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+
+[[example]]
+name = "pile_driving"
+test = true

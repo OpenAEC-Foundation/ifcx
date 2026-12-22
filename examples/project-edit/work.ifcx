@@ -1,0 +1,62 @@
+{
+  "header": {
+    "id": "urn:example:heiwerk:work",
+    "ifcxVersion": "ifcx_alpha"
+  },
+  "data": [
+    {
+      "path": "paal-01",
+      "attributes": {
+        "openaec::label": "P01"
+      }
+    },
+    {
+      "path": "paal-02",
+      "attributes": {
+        "openaec::label": "P02"
+      }
+    },
+    {
+      "path": "paal-03",
+      "attributes": {
+        "openaec::label": "P03"
+      }
+    },
+    {
+      "path": "paal-04",
+      "attributes": {
+        "openaec::label": "P04"
+      }
+    },
+    {
+      "path": "paal-05",
+      "attributes": {
+        "openaec::label": "P05"
+      }
+    },
+    {
+      "path": "paal-06",
+      "attributes": {
+        "openaec::label": "P06"
+      }
+    },
+    {
+      "path": "werk-leveren",
+      "attributes": {
+        "openaec::work": {
+          "name": "Leveren van zes palen",
+          "elements": ["paal-01", "paal-02", "paal-03", "paal-04", "paal-05", "paal-06"]
+        }
+      }
+    },
+    {
+      "path": "werk-heien",
+      "attributes": {
+        "openaec::work": {
+          "name": "Heien van zes palen",
+          "elements": ["paal-01", "paal-02", "paal-03", "paal-04", "paal-05", "paal-06"]
+        }
+      }
+    }
+  ]
+}

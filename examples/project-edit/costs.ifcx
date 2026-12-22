@@ -1,0 +1,60 @@
+{
+  "header": {
+    "id": "urn:example:heiwerk:costs",
+    "ifcxVersion": "ifcx_alpha"
+  },
+  "data": [
+    {
+      "path": "hoeveelheid-palen",
+      "attributes": {
+        "openaec::label": "Aantal palen",
+        "openaec::quantity": {
+          "formula": "aantal palen P01 t/m P06",
+          "status": "voorbeeld",
+          "unit": "st",
+          "value": 6
+        }
+      }
+    },
+    {
+      "path": "post-leveren",
+      "attributes": {
+        "openaec::label": "Palen leveren",
+        "openaec::cost::estimateItem": {
+          "assumption": "voorbeeldprijs",
+          "currency": "EUR",
+          "quantity": "hoeveelheid-palen",
+          "rate": 400,
+          "status": "voorbeeld",
+          "total": 2400,
+          "unit": "EUR/st"
+        },
+        "openaec::work::reference": [
+          {
+            "work": "werk-leveren"
+          }
+        ]
+      }
+    },
+    {
+      "path": "post-heien",
+      "attributes": {
+        "openaec::label": "Palen heien",
+        "openaec::cost::estimateItem": {
+          "assumption": "voorbeeldprijs",
+          "currency": "EUR",
+          "quantity": "hoeveelheid-palen",
+          "rate": 250,
+          "status": "voorbeeld",
+          "total": 1500,
+          "unit": "EUR/st"
+        },
+        "openaec::work::reference": [
+          {
+            "work": "werk-heien"
+          }
+        ]
+      }
+    }
+  ]
+}
