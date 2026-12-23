@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="292" viewBox="0 0 620 292" role="img" aria-labelledby="title description">
+  <title id="title">One IFCX entry point with two local application choices</title>
+  <desc id="description">Both users double-click project.ifcx. The OpenAEC Launcher on the planner's computer opens Planner. On the engineer's computer it opens the structural analysis tool.</desc>
+  <style>
+    .canvas { fill: #fff }
+    text { font: 18px Arial, sans-serif; fill: #243c56; text-anchor: middle }
+    .bold { font-weight: bold }
+    .source { fill: #deedff; stroke: #5282b7; stroke-width: 1.5 }
+    .local { fill: #f1f5f9; stroke: #8ca0b8; stroke-width: 1.4 }
+    .result { fill: #dcf7ed; stroke: #148568; stroke-width: 1.5 }
+    .edge { stroke: #506782; stroke-width: 2; fill: none; marker-end: url(#arrow) }
+    .tip { fill: #506782 }
+    @media (prefers-color-scheme: dark) {
+      .canvas { fill: #0d1117 }
+      text { fill: #f0f6fc }
+      .source { fill: #192f4a; stroke: #82bfff }
+      .local { fill: #192737; stroke: #67809b }
+      .result { fill: #113d36; stroke: #4dd8ad }
+      .edge { stroke: #a4bbd3 }
+      .tip { fill: #a4bbd3 }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path class="tip" d="M0 0 L12 6 L0 12 Z"/>
+    </marker>
+  </defs>
+  <rect class="canvas" width="620" height="292" rx="14"/>
+  <rect class="source" x="202" y="12" width="216" height="44" rx="8"/>
+  <text class="bold" x="310" y="40">project.ifcx</text>
+  <path class="edge" d="M270 57V76H159V97"/>
+  <path class="edge" d="M350 57V76H461V97"/>
+  <rect class="local" x="20" y="101" width="278" height="66" rx="8"/>
+  <rect class="local" x="322" y="101" width="278" height="66" rx="8"/>
+  <text class="bold" x="159" y="127">OpenAEC Launcher</text>
+  <text x="159" y="151">Planner's preference</text>
+  <text class="bold" x="461" y="127">OpenAEC Launcher</text>
+  <text x="461" y="151">Engineer's preference</text>
+  <path class="edge" d="M159 168V209"/>
+  <path class="edge" d="M461 168V209"/>
+  <rect class="result" x="20" y="213" width="278" height="66" rx="8"/>
+  <rect class="result" x="322" y="213" width="278" height="66" rx="8"/>
+  <text class="bold" x="159" y="239">Planner</text>
+  <text x="159" y="263">Pile driving schedule</text>
+  <text class="bold" x="461" y="239">Structural analysis tool</text>
+  <text x="461" y="263">Foundation model</text>
+</svg>
