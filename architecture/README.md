@@ -16,6 +16,7 @@ storage formats and project revisions.
 | [OpenAEC Launcher](launcher.md) | How can each user open the same IFCX file in their preferred tool? | A planner and an engineer opening the same foundation project |
 | [Project API](project-api.md) | How can an application edit one source while reading the whole project? | Moving P03 between tasks in one operation |
 | [Structural analysis](structural-analysis.md) | How can a solver refine its mesh without changing the building? | One physical beam, one analytical member and four finite elements |
+| [Variant groups, variants and scenarios](variants-and-scenarios.md) | How can teams combine alternatives and catch incompatible choices? | Two pile plans and three schedules |
 | [Layer composition](layer-composition.md) | Which contributions form a view and which overrides require review? | Sharing a structural subproject between two views |
 | [Layers, revisions and sections](layers-and-sections.md) | When should a project import a file, and what must survive packing? | Two Planner schedules sharing one Calc estimate |
 | [Federation and version control](federation-and-version-control.md) | Why can a decision need review when the composed model looks unchanged? | Following column K1 through four revisions |
@@ -37,6 +38,7 @@ and the [IFC5 alpha node model at 1a63082](https://github.com/buildingSMART/IFC5
 | Project references | How should a reader handle repeated imports and unavailable external sources? |
 | Incremental changes | How should a change file withdraw an override so the lower value becomes visible again? |
 | Compact storage | Which block sizes work well for both selective reads and small edits? |
+| [Variants and scenarios](variants-and-scenarios.md) | How should a project encode group membership, selections and requirements? |
 | Variants and history | When should a design alternative use a separate view, a branch or both? |
 
 ## When to revisit a principle

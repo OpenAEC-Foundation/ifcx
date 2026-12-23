@@ -90,9 +90,13 @@ engineer's change.
 decisions layer. A single decisions layer can handle many exceptions.
 
 Create another layer for an independent authoring responsibility, a
-variant, a review boundary or a distinct priority. Keep related edits
-together. A file is a storage unit, a layer is an ordered contribution
-and a domain defines meaning. A domain can span several layers.
+review boundary or a distinct priority. Keep related edits together.
+A file is a storage unit, a layer is an ordered contribution and a domain
+defines meaning. A domain can span several layers.
+
+[Select the variants in a scenario](variants-and-scenarios.md#selection-and-composition)
+before applying precedence. Alternatives may share a layer, and a single
+variant can bring several layers into the view.
 
 ## Choose the unit of replacement
 
