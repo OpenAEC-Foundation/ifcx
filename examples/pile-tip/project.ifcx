@@ -1,0 +1,37 @@
+{
+  "header": {
+    "id": "urn:example:pile-tip:project",
+    "ifcxVersion": "ifcx_alpha"
+  },
+  "imports": [
+    {
+      "uri": "geotechnical.ifcx"
+    },
+    {
+      "uri": "pile-plan.ifcx"
+    },
+    {
+      "uri": "decision.ifcx"
+    }
+  ],
+  "schemas": {
+    "example::name": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "example::headLevel": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "example::designTipLevel": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    }
+  },
+  "data": []
+}

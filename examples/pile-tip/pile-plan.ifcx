@@ -1,0 +1,16 @@
+{
+  "header": {
+    "id": "urn:example:pile-tip:pile-plan",
+    "ifcxVersion": "ifcx_alpha"
+  },
+  "data": [
+    {
+      "path": "paal-01",
+      "attributes": {
+        "example::name": "P01",
+        "example::headLevel": -0.5,
+        "example::designTipLevel": -17.5
+      }
+    }
+  ]
+}

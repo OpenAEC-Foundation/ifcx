@@ -104,6 +104,9 @@ independently. Keep a value and its unit together when replacing one
 alone could change the meaning. The [shared schema](https://github.com/OpenAEC-Foundation/ifcx-schema)
 should define that boundary so every reader applies the same rule.
 
+See how [two proposals for the tip level of P01](proposals-and-derived-values.md#two-proposals-for-one-design)
+affect the calculated pile length.
+
 An explicit override can matter even when it equals the value below it.
 See [how two occurrences respond to a change in their definition](opinions-and-history.md#why-keep-an-equal-value).
 

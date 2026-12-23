@@ -1,0 +1,14 @@
+{
+  "header": {
+    "id": "urn:example:pile-tip:decision",
+    "ifcxVersion": "ifcx_alpha"
+  },
+  "data": [
+    {
+      "path": "paal-01",
+      "attributes": {
+        "example::designTipLevel": -17.8
+      }
+    }
+  ]
+}

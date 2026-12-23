@@ -22,6 +22,27 @@ The [reuse check](../architecture/modelling-principles.md#reusing-shared-domain-
 fails if the edit creates a third work object, merges supply with driving
 or changes the priced quantity.
 
+## Pile tip level
+
+Use the [P01 inputs](../examples/README.md#pile-tip-level) and vary only the
+layer order or selection. At `paal-01`, expect one pile named P01 with
+`example::headLevel` of −0.5 m NAP in every view.
+
+| Layers from first to last | Effective `example::designTipLevel` (m NAP) | Head minus tip (m) |
+| --- | ---: | ---: |
+| Geotechnical, pile plan, decision | −17.8 | 17.3 |
+| Geotechnical, pile plan | −17.5 | 17.0 |
+| Pile plan, geotechnical | −18.0 | 17.5 |
+
+The length is calculated from the view. Dropping the decision must
+invalidate a saved 17.3 m length. Recompute it or flag it as stale.
+Switching views must leave all three source files unchanged.
+
+As a separate [review check](../architecture/proposals-and-derived-values.md#two-proposals-for-one-design),
+record agreement on the original pair of proposals and change just the
+geotechnical proposal to −18.2 m. With all layers present, expect the
+decision to need review while the tip and calculated length stay unchanged.
+
 ## Project edit
 
 Open the [layered example](../examples/README.md#move-p03-in-a-layered-project)

@@ -16,6 +16,10 @@ Then ask **what should the reference still point to after a change?**
 A [domain schema](https://github.com/OpenAEC-Foundation/ifcx-schema) defines each attribute's meaning,
 its units where relevant, and the role and allowed targets of a reference.
 
+Give each fact one authoritative representation per independent contribution.
+Use [separate layers for competing proposals](proposals-and-derived-values.md)
+and identify the inputs behind any stored calculation.
+
 ## Which way should a reference point?
 
 **Follow the dependency.** If A depends on B, put the reference in an

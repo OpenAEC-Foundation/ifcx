@@ -13,6 +13,20 @@ Read the two documents together and compare the composed data with the
 Both attributes use the local `example` namespace and are defined inline
 for this exercise.
 
+## Pile tip level
+
+Open [project.ifcx](pile-tip/project.ifcx). It defines the example attributes
+and imports three synthetic layers from lowest to highest priority.
+
+1. [Geotechnical proposal](pile-tip/geotechnical.ifcx) sets the design tip of P01 to −18.0 m.
+2. [Pile plan](pile-tip/pile-plan.ifcx) sets its head to −0.5 m and proposes a tip at −17.5 m.
+3. [Decision](pile-tip/decision.ifcx) sets only the tip to −17.8 m.
+
+The example fixes one variant, a vertical pile at path `paal-01` and levels
+in metres relative to NAP. The decision file contains only the override.
+Try [changing the view](../conformance/README.md#pile-tip-level) while keeping
+the [original proposals](../architecture/proposals-and-derived-values.md) intact.
+
 ## Six piles, two jobs
 
 Use the synthetic [heiwerk.ifcx](https://github.com/OpenAEC-Foundation/ifcx-schema/blob/v2026.52.1/examples/heiwerk.ifcx)

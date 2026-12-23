@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="356" viewBox="0 0 800 356" role="img" aria-labelledby="title description">
+  <title id="title">Three layers set the design tip of P01</title>
+  <desc id="description">Layers 1 and 2 propose −18.0 and −17.5 metres relative to NAP. Layer 3 sets −17.8. The head at −0.5 gives a vertical length of 17.3 metres. Without layer 3 the tip follows layer 2.</desc>
+  <style>
+    .canvas { fill: #fff }
+    text { font: 18px Arial, sans-serif; fill: #243c56; text-anchor: middle }
+    .bold { font-weight: bold }
+    .start { text-anchor: start }
+    .note { font-size: 16px }
+    .source { fill: #deedff; stroke: #5282b7; stroke-width: 1.5 }
+    .result { fill: #dcf7ed; stroke: #148568; stroke-width: 1.5 }
+    .pile { fill: #f1f5f9; stroke: #506782; stroke-width: 2 }
+    .dimension { stroke: #506782; stroke-width: 1.5; fill: none }
+    .rule { stroke: #adbdcd; stroke-width: 1 }
+    .proposal { stroke: #5282b7; stroke-width: 2; stroke-dasharray: 6 4 }
+    .chosen { stroke: #148568; stroke-width: 3 }
+    @media (prefers-color-scheme: dark) {
+      .canvas { fill: #0d1117 }
+      text { fill: #f0f6fc }
+      .source { fill: #192f4a; stroke: #82bfff }
+      .result { fill: #113d36; stroke: #4dd8ad }
+      .pile { fill: #192737; stroke: #a4bbd3 }
+      .dimension { stroke: #a4bbd3 }
+      .rule { stroke: #48607b }
+      .proposal { stroke: #82bfff }
+      .chosen { stroke: #4dd8ad }
+    }
+  </style>
+  <rect class="canvas" width="800" height="356" rx="14"/>
+  <path class="rule" d="M408 16V340"/>
+  <text class="bold" x="204" y="34">Design tip in project order</text>
+  <rect class="source" x="18" y="59" width="370" height="62" rx="9"/>
+  <circle class="source" cx="48" cy="90" r="15"/>
+  <text class="bold" x="48" y="96">1</text>
+  <text class="start" x="78" y="96">Geotechnical proposal</text>
+  <text class="bold" x="333" y="96">−18.0 m</text>
+  <rect class="source" x="18" y="145" width="370" height="62" rx="9"/>
+  <circle class="source" cx="48" cy="176" r="15"/>
+  <text class="bold" x="48" y="182">2</text>
+  <text class="start" x="78" y="182">Pile plan proposal</text>
+  <text class="bold" x="333" y="182">−17.5 m</text>
+  <rect class="result" x="18" y="231" width="370" height="62" rx="9"/>
+  <circle class="result" cx="48" cy="262" r="15"/>
+  <text class="bold" x="48" y="268">3</text>
+  <text class="start bold" x="78" y="268">Team decision</text>
+  <text class="bold" x="333" y="268">−17.8 m</text>
+  <path class="dimension" d="M48 122v18m-6 -6 6 6 6 -6M48 208v18m-6 -6 6 6 6 -6"/>
+  <text class="note" x="204" y="331">Without layer 3, layer 2 sets the tip.</text>
+
+  <text class="bold" x="604" y="34">P01 with all three layers</text>
+  <path class="pile" d="M524 74H588V121L556 131L524 121Z M524 135L556 145L588 135V242H524Z"/>
+  <path class="dimension" d="M461 74H627M461 242H524M473 74V141M473 179V242M467 80L479 68M467 248L479 236"/>
+  <text class="bold" x="473" y="166">17.3 m</text>
+  <text x="690" y="80">Head −0.5 m</text>
+  <path class="proposal" d="M508 182H628M508 282H628"/>
+  <path class="chosen" d="M508 242H628"/>
+  <circle class="source" cx="652" cy="182" r="15"/>
+  <text class="bold" x="652" y="188">2</text>
+  <text x="721" y="188">−17.5 m</text>
+  <circle class="result" cx="652" cy="242" r="15"/>
+  <text class="bold" x="652" y="248">3</text>
+  <text class="bold" x="721" y="248">−17.8 m</text>
+  <circle class="source" cx="652" cy="282" r="15"/>
+  <text class="bold" x="652" y="288">1</text>
+  <text x="721" y="288">−18.0 m</text>
+  <text class="note" x="604" y="331">Levels relative to NAP · Schematic section</text>
+</svg>

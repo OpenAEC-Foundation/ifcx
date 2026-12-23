@@ -12,6 +12,7 @@ storage formats and project revisions.
 | Topic | Main question | Example |
 | --- | --- | --- |
 | [Modelling principles](modelling-principles.md) | Which way should a reference point, and what needs its own identity? | Interpreting boreholes, replacing a door closer and scheduling pile driving |
+| [Proposals and derived values](proposals-and-derived-values.md) | When can several values for one fact coexist? | Two proposals for the tip level of P01 and a calculated pile length |
 | [OpenAEC Launcher](launcher.md) | How can each user open the same IFCX file in their preferred tool? | A planner and an engineer opening the same foundation project |
 | [Project API](project-api.md) | How can an application edit one source while reading the whole project? | Moving P03 between tasks in one operation |
 | [Structural analysis](structural-analysis.md) | How can a solver refine its mesh without changing the building? | One physical beam, one analytical member and four finite elements |
