@@ -35,5 +35,7 @@ Schema definitions and the original project hierarchy are omitted. All
 prices and dates are illustrative.
 
 Run `cargo run -p ifcx-api --example pile_driving`. The
-[example wrapper](../crates/ifcx-api/examples/pile_driving.rs) changes both
-tasks together and checks the [reopened source](../conformance/README.md#project-edit).
+[example wrapper](../crates/ifcx-api/examples/pile_driving.rs) copies the
+project into a temporary directory, changes both tasks together, saves only
+planning and checks the [reopened source](../conformance/README.md#project-edit).
+The original files stay untouched.

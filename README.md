@@ -33,7 +33,8 @@ composed object with [the expected result](conformance/shared-path.json).
 Use [ifcx-core](crates/ifcx-core/) to parse and write IFCX JSON, query entries
 and combine contributions at shared paths. Use [ifcx-api](crates/ifcx-api/)
 for [project sessions](architecture/project-api.md) that track the source of
-a value and apply a batch of edits to one chosen layer. Use
+a value, apply edits and save one chosen JSON layer through a local
+file or a caller-provided conditional write. Use
 [ifcx-save](crates/ifcx-save/), also available as `ifcx_core::save`, to
 [save an opened file without losing anything](architecture/saving-and-merging.md) in it.
 

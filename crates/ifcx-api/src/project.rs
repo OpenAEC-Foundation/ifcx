@@ -16,6 +16,9 @@ pub struct Layer {
     document: IfcxDocument,
     // Preserve all rows. Two contributions to a path may supply different keys.
     rows: HashMap<String, Vec<usize>>,
+    pub(crate) source: Option<crate::storage::JsonSource>,
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) file: Option<std::path::PathBuf>,
 }
 
 impl Layer {
@@ -31,10 +34,13 @@ impl Layer {
             revision: Uuid::new_v4(),
             document,
             rows,
+            source: None,
+            #[cfg(not(target_arch = "wasm32"))]
+            file: None,
         }
     }
 
-    /// Register a document as a possible edit target.
+    /// Register an in-memory edit target. For lossless saves, use [Self::writable_json].
     pub fn writable(id: impl Into<String>, document: IfcxDocument) -> Self {
         Self {
             writable: true,
@@ -191,7 +197,10 @@ impl Project {
 
     /// Borrow the current state without copying all documents.
     pub fn view(&self) -> View<'_> {
-        View { project: self }
+        View {
+            project: self,
+            replacement: None,
+        }
     }
 }
 
@@ -208,12 +217,21 @@ pub struct Attribute<'a> {
 #[derive(Clone, Copy, Debug)]
 pub struct View<'a> {
     pub(crate) project: &'a Project,
+    pub(crate) replacement: Option<&'a Layer>,
 }
 
 impl<'a> View<'a> {
+    fn layers(self) -> impl DoubleEndedIterator<Item = &'a Layer> {
+        self.project.layers.iter().map(move |layer| {
+            self.replacement
+                .filter(|r| r.id() == layer.id())
+                .unwrap_or(layer)
+        })
+    }
+
     /// Resolve one exact-path attribute without materializing the full composition.
     pub fn attribute(self, path: &str, key: &str) -> Option<Attribute<'a>> {
-        self.project.layers.iter().rev().find_map(|layer| {
+        self.layers().rev().find_map(|layer| {
             Some(Attribute {
                 source: layer.id(),
                 value: layer.attribute(path, key)?,
@@ -224,7 +242,7 @@ impl<'a> View<'a> {
     /// Materialize a snapshot using the core's exact-path composition rules.
     /// Save a source document, never this flattened list.
     pub fn entries(self) -> Vec<IfcxDataEntry> {
-        let documents: Vec<_> = self.project.layers.iter().map(Layer::document).collect();
+        let documents: Vec<_> = self.layers().map(Layer::document).collect();
         compose::compose(&documents)
     }
 }

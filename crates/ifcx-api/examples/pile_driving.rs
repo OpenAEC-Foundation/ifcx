@@ -1,9 +1,9 @@
 //! A planning application can keep its own typed facade over the generic API.
 //! Run with `cargo run -p ifcx-api --example pile_driving`.
 
-use ifcx_api::{EditSession, Layer, Project, View};
-use ifcx_core::{parser, IfcxError};
+use ifcx_api::{EditSession, Project, View};
 use serde_json::json;
+use std::fs;
 
 const ACTIVITY: &str = "openaec::planning::activity";
 const WORK_REF: &str = "openaec::work::reference";
@@ -56,28 +56,15 @@ impl Task<'_> {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let entry = include_str!("../../../examples/project-edit/project.ifcx");
-    let mut project = Project::open(
-        Layer::read_only("project", parser::from_str(entry)?),
-        |_, import| {
-            let layer = match import.uri.as_str() {
-                "planning.ifcx" => Layer::writable(
-                    "planning",
-                    parser::from_str(include_str!("../../../examples/project-edit/planning.ifcx"))?,
-                ),
-                "work.ifcx" => Layer::read_only(
-                    "work",
-                    parser::from_str(include_str!("../../../examples/project-edit/work.ifcx"))?,
-                ),
-                "costs.ifcx" => Layer::read_only(
-                    "costs",
-                    parser::from_str(include_str!("../../../examples/project-edit/costs.ifcx"))?,
-                ),
-                uri => return Err(IfcxError::Other(format!("unknown import {uri}"))),
-            };
-            Ok(layer)
-        },
-    )?;
+    // Work on a private copy. Running the example never changes the fixtures.
+    let dir = tempfile::tempdir()?;
+    let inputs =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/project-edit");
+    for name in ["project.ifcx", "work.ifcx", "planning.ifcx", "costs.ifcx"] {
+        fs::copy(inputs.join(name), dir.path().join(name))?;
+    }
+    let entry = dir.path().join("project.ifcx");
+    let mut project = Project::open_file(&entry)?;
     let monday = Task {
         path: "taak-heien-1",
     };
@@ -101,14 +88,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let changes = edit.finish();
     assert_eq!(changes.len(), 4);
     assert_eq!(monday.name(project.view()), Some("Heien P01 t/m P03"));
-    let target = project.apply(&changes)?;
-    let saved = parser::to_string(target.document())?;
-    let reopened = parser::from_str(&saved)?;
+    project.apply(&changes)?;
+    project.save("planning")?;
+    let reopened = Project::open_file(&entry)?;
     let expected: serde_json::Value =
         serde_json::from_str(include_str!("../../../conformance/project-edit.json"))?;
-    assert_eq!(serde_json::to_value(reopened.data)?, expected);
+    let planning = reopened
+        .layer("planning")
+        .ok_or("missing planning source")?;
+    assert_eq!(serde_json::to_value(&planning.document().data)?, expected);
+    for name in ["project.ifcx", "work.ifcx", "costs.ifcx"] {
+        assert_eq!(
+            fs::read(inputs.join(name))?,
+            fs::read(dir.path().join(name))?
+        );
+    }
 
-    let view = project.view();
+    let view = reopened.view();
     for task in [monday, tuesday] {
         println!("{}", task.name(view).ok_or("missing task")?);
     }

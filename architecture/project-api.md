@@ -19,7 +19,7 @@ project.ifcx                         Application
      planning.ifcx   ─┼─► View ─────► Task wrapper
      costs.ifcx      ─┘                     │  Move P03
                                             ▼
-     planning.ifcx   ◄── apply ◄── ChangeSet for planning
+     planning.ifcx   ◄── save ◄── apply ◄── ChangeSet for planning
 ```
 
 The [runnable example](../crates/ifcx-api/examples/pile_driving.rs)
@@ -78,20 +78,47 @@ updates the row that supplied it. If several rows in the target supply
 the same key, the API refuses a change to that key. The caller retains
 the entire batch for review.
 
-## Where saving starts
+## Saving one JSON source
 
-Applying a batch advances a session-local revision of the changed source.
-An older batch for that source fails before any write. Other sources can
-advance independently. Applications still need to recheck relevant inputs,
-for example whether P03 remains part of the driving work.
+The planner moves P03 to Tuesday. A colleague adds a note to Monday's task
+in the same file. Both edits should survive the next save, including a
+second save from the same session.
 
-The revision token cannot detect a file replaced on disk. A storage adapter
-must keep the original input, check for intervening writes and coordinate
-publication. The example serializes just the planning document and reopens
-it to compare [expected values](../conformance/README.md#project-edit).
-This exercises a semantic JSON round trip. Preserving the original byte
-representation, same-file merging, durable storage and Git history have
-separate responsibilities. See [federation and version control](federation-and-version-control.md).
+```text
+Opened text + local model at open ─┐
+Local planning layer after edits  ─┼─► save_onto ─► candidate planning layer
+Latest planning.ifcx + version    ─┘                         │
+                                        check proposed view │
+                                                            ▼
+             refreshed planning layer ◄── conditional write to planning.ifcx
+```
+
+The [JSON adapter](../crates/ifcx-api/src/storage.rs) retains the original
+text and the local model as a pair. It projects the edited layer through
+the same conversion. Saving a composed view would copy values such as K1's
+structural width into the drawing. Several batches can accumulate before
+one save. The [merger](saving-and-merging.md) treats each attribute as a unit.
+
+| Stage | What protects the change? |
+| --- | --- |
+| Prepare | Read the current text and storage version together. Merge, parse and index the proposed source before writing. A changed import order or URI requires resolving the project again. |
+| Validate | The proposed view substitutes just the candidate. A validator can check the assignment against the latest work data. Other layers in the view are the session's versions. |
+| Publish | Reject a stale local revision before invoking the writer. With exclusive access to the project, require the writer to replace only the storage version used to prepare the candidate. |
+| Refresh | After success, adopt the saved text, model and index together with a fresh revision. A failed write leaves local edits available for a retry. |
+
+Two different revisions matter. A local edit makes a prepared candidate
+stale even if the file did not change. A new external write can invalidate
+the storage version while the local revision stays the same. In either
+case, read the current source and prepare again. A conflict over the same
+assignment requires a decision before retrying.
+
+The [local file adapter](../crates/ifcx-api/src/file.rs) uses this same
+protocol. It locks a stable sibling file, stages the replacement in the same
+directory, checks the current bytes again and replaces the target. All
+writers must follow the lock protocol to exclude races. This is a
+single-source operation. Version history and coordinated publication of
+multiple sources remain separate concerns. See the [Rust examples](../docs/README.md)
+and [federation and version control](federation-and-version-control.md).
 
 ## Technical basis
 
