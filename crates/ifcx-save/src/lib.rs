@@ -763,18 +763,18 @@ fn changed_nodes(
         .iter()
         .filter(|(path, _)| !now.contains(**path) && is.contains_key(**path))
     {
-        for section in SECTIONS {
-            for name in node[section].as_object().into_iter().flat_map(|s| s.keys()) {
-                let (was, there) = (
-                    value(&was, at, section, name),
-                    value(&is, at, section, name),
-                );
-                if there.is_some()
-                    && !same_or_none(was.as_deref(), there.as_deref())
-                    && !same_or_none(raw(&node[section][name]).as_deref(), there.as_deref())
-                {
-                    clashes.push(format!("{at}/{name}"));
-                }
+        // Removing the node drops only values the tool knew, including fields on the node itself.
+        let opened = was.get(*at);
+        for (key @ (section, name), &there) in &is[*at] {
+            let known = match *section {
+                NODE => node.get(name),
+                _ => node[*section].get(name),
+            };
+            let Some(shown) = known else { continue };
+            if !same_or_none(opened.and_then(|n| n.get(key)).copied(), Some(there))
+                && !same_or_none(raw(shown).as_deref(), Some(there))
+            {
+                clashes.push(format!("{at}/{name}"));
             }
         }
         // The user took it away, and others hung something under it.

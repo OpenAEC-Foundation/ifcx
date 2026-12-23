@@ -40,6 +40,12 @@ const node = (x) => text({ data: [{ path: "a", attributes: { x } }] });
 assert.equal(save(file, node(1), node(1)), file);
 const saved = save(file, node(1), node(2));
 assert.ok(saved.startsWith("\ufeff") && saved.includes("9007199254740993123") && saved.includes("1.50") && saved.includes("é €") && saved.includes('"x": 2'));
+// Pass the other writer's text directly. JSON.parse would round the integer and drop the trailing zero.
+const current = '{"data":[{"path":"a","attributes":{"x":1,"big":9007199254740993123,"fine":1.50}}]}';
+const merged = saveOnto(current, node(1), node(1), node(2));
+assert.equal(JSON.parse(merged).data[0].attributes.x, 2);
+assert.match(merged, /"big":\s*9007199254740993123\s*[,}]/);
+assert.match(merged, /"fine":\s*1\.50\s*[,}]/);
 assert.throws(() => save("no", node(1), node(2)), /IFCX/);
 const others = readFileSync(join(folder, "unknown-data.ifcx"), "utf8");
 const price = (price) => text({ data: [{ path: "lijn-7", attributes: { "acme::cost": { price } } }] });
