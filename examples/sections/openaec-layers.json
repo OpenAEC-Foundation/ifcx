@@ -1,0 +1,49 @@
+{
+  "experiment": "OpenAEC sections 0.1",
+  "entrypoint": "urn:example:base",
+  "schemaSources": [],
+  "layerStack": [
+    {
+      "layerId": "urn:example:base",
+      "sourcePath": "base.ifcx",
+      "sourceSha256": "cf8e198ae69198fbbae486c71ec21fb78593ad43e98aacee5fad3aa7a450532d",
+      "sectionIndices": [
+        2,
+        1
+      ],
+      "imports": [],
+      "sourceHeader": {
+        "id": "urn:example:base",
+        "ifcxVersion": "ifcx_alpha",
+        "author": ""
+      },
+      "keyOrder": [
+        "header",
+        "imports",
+        "schemas",
+        "data"
+      ],
+      "jsonStyle": "compact"
+    },
+    {
+      "layerId": "urn:example:overlay",
+      "sourcePath": "overlay.ifcx",
+      "sourceSha256": "39a5b908dbfcf2472cca15f2e6c57fa44bd844bf783f01b68048e2cbe6ac6ef9",
+      "sectionIndices": [
+        0
+      ],
+      "imports": [],
+      "sourceHeader": {
+        "id": "urn:example:overlay",
+        "ifcxVersion": "ifcx_alpha"
+      },
+      "keyOrder": [
+        "header",
+        "imports",
+        "schemas",
+        "data"
+      ],
+      "jsonStyle": "compact"
+    }
+  ]
+}

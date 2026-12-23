@@ -1,0 +1,41 @@
+[
+  {
+    "header": {
+      "id": "urn:example:base",
+      "ifcxVersion": "ifcx_alpha",
+      "author": ""
+    },
+    "imports": [],
+    "schemas": {},
+    "data": [
+      {
+        "path": "/wall",
+        "attributes": {
+          "vendor::note": "Original"
+        }
+      },
+      {
+        "path": "/wall",
+        "children": {
+          "old": null
+        }
+      }
+    ]
+  },
+  {
+    "header": {
+      "id": "urn:example:overlay",
+      "ifcxVersion": "ifcx_alpha"
+    },
+    "imports": [],
+    "schemas": {},
+    "data": [
+      {
+        "path": "/wall",
+        "attributes": {
+          "vendor::note": "Override"
+        }
+      }
+    ]
+  }
+]

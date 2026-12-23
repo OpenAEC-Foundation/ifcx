@@ -53,3 +53,15 @@ Run `cargo run -p ifcx-api --example pile_driving`. The
 project into a temporary directory, changes both tasks together, saves only
 planning and checks the [reopened source](../conformance/README.md#project-edit).
 The original files stay untouched.
+
+## Read a section package
+
+Pack the **contents** of [sections](sections) at the root of a ZIP named
+`sections.ifcx`. Include [the index](sections/index.json),
+[the mapping](sections/openaec-layers.json) and
+[the table](sections/tables/note.ndjson). The lowest layer takes sections
+2 and 1 in that order. The higher layer takes section 0. Both write to
+`/wall`. See [the expected sources](../conformance/sections.json).
+
+Run `cargo run -p ifcx-storage --example inspect_sections -- sections.ifcx`
+to check an archive. The tests build the example in memory.

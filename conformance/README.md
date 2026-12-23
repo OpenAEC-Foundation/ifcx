@@ -100,3 +100,13 @@ level, long numbers and one path in two nodes. Open it in an application and sav
 a change: it must stay the same to the byte. After a change only that value differs.
 
 Run `cargo test -p ifcx-save` from the workspace root.
+
+## Experimental section package
+
+[sections.json](sections.json) lists the reconstructed sources for the
+[section example](../examples/sections) in composition order. The first
+layer retains an empty author, the unknown attribute and a null child.
+The second omits the author and overrides the note with `Override`.
+The physical order of the sections must not change this result.
+Run `cargo test -p ifcx-storage` to exercise the mapping, table references,
+checksums and a JSON save and reopen of each reconstructed layer.

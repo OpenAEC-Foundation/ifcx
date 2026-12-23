@@ -1,0 +1,18 @@
+[package]
+name = "ifcx-storage"
+description = "Read experimental OpenAEC IFCX section packages"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value", "preserve_order", "float_roundtrip"] }
+indexmap = { version = "2", features = ["serde"] }
+thiserror.workspace = true
+sha2 = "0.10"
+zip = { version = "9.8.2", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[dev-dependencies]
+ifcx-core = { path = "../ifcx-core" }

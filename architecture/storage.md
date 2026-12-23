@@ -132,6 +132,41 @@ block sizes by measuring actual access patterns. The 128-node interval
 is a starting point. See the [upstream storage experiments](https://github.com/buildingSMART/IFC5-development/issues/155#issuecomment-6488900937)
 for the trade-off between smaller updates and larger directories.
 
+## OpenAEC sections 0.1 experiment
+
+The [read-only adapter](../crates/ifcx-storage/src/lib.rs) supports one
+OpenAEC profile of the [draft index at e54b563](https://github.com/buildingSMART/IFC5-development/blob/e54b563f1801f4a46ce374efdd40adad1e73a09a/schema/ifcx-index-file.tsp).
+The layer mapping, table naming and reconstruction rules below are local
+choices. The [alpha JSON reader](../crates/ifcx-core/src/parser.rs) stays
+independent. An application can detect ZIP bytes under the same `.ifcx`
+extension. Applications that only parse JSON still need a JSON source.
+
+The archive root contains [index.json](../examples/sections/index.json)
+and [openaec-layers.json](../examples/sections/openaec-layers.json).
+The latter names the entry point, embedded schema sources and ordered
+`layerStack` from lowest to highest priority. Its `experiment` is
+`OpenAEC sections 0.1` or the original `Beatrix sections 0.1`.
+Each layer lists its section indices in contribution order. Each section
+belongs to exactly one layer and shares its ID. Neither timestamps nor
+physical order determine priority. The section header is retained alongside
+the start and count in the reconstructed layer. These offsets are local to
+one snapshot. They are unsuitable as persistent object references.
+
+An attribute address resolves to row `componentIndex` in the declared
+`<typeID>.ndjson` file. Relationship values are paths. A deletion becomes
+an explicit null and a pass-through contributes no value. Reconstruct the
+header and imports from the layer record, including omitted versus empty
+fields. This profile requires a separate schema source for definitions
+and an empty inline schema map. Check SHA-256 against the serialized source
+using its key order and JSON style (`compact` or `indent2`). Checksums
+detect inconsistencies within the package and do not authenticate its sender.
+
+The adapter reads all sources in memory, without extracting files or
+following imports. Its limits include 32 MiB input, 128 MiB of ZIP members,
+96 MiB of reconstructed sources and 100,000 contributions. Unsupported
+packages fail before composition. Selective reads, writing archives and
+editing sections independently are outside this experiment.
+
 ## Checks to try
 
 - Compare a selective label read with a full read when the preceding

@@ -1,0 +1,79 @@
+{
+  "header": {
+    "ifcxVersion": "post-alpha"
+  },
+  "imports": [],
+  "attributeTables": [
+    {
+      "filename": "tables/note.ndjson",
+      "type": "NDJSON",
+      "schema": {
+        "value": {
+          "dataType": "String"
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "header": {
+        "id": "urn:example:overlay"
+      },
+      "nodes": [
+        {
+          "path": "/wall",
+          "attributes": [
+            {
+              "name": "vendor::note",
+              "opinion": "VALUE",
+              "value": {
+                "typeID": "tables/note",
+                "componentIndex": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": {
+        "id": "urn:example:base"
+      },
+      "nodes": [
+        {
+          "path": "/wall",
+          "children": [
+            {
+              "name": "old",
+              "opinion": "DELETE"
+            },
+            {
+              "name": "untouched",
+              "opinion": "PASS_THROUGH"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": {
+        "id": "urn:example:base"
+      },
+      "nodes": [
+        {
+          "path": "/wall",
+          "attributes": [
+            {
+              "name": "vendor::note",
+              "opinion": "VALUE",
+              "value": {
+                "typeID": "tables/note",
+                "componentIndex": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
