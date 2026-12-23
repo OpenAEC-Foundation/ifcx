@@ -31,6 +31,8 @@ present different views of that same project.
 The arrows represent imports. An engineer can open the structural
 subproject alone or include it in either view. A solo author can keep
 everything in one file. No project wrapper is needed in that case.
+See [two schedules sharing one estimate](layers-and-sections.md#two-schedules-one-estimate)
+for a reason to keep one source external.
 
 | Mechanism | What it expresses | Example |
 | --- | --- | --- |

@@ -17,6 +17,7 @@ storage formats and project revisions.
 | [Project API](project-api.md) | How can an application edit one source while reading the whole project? | Moving P03 between tasks in one operation |
 | [Structural analysis](structural-analysis.md) | How can a solver refine its mesh without changing the building? | One physical beam, one analytical member and four finite elements |
 | [Layer composition](layer-composition.md) | Which contributions form a view and which overrides require review? | Sharing a structural subproject between two views |
+| [Layers, revisions and sections](layers-and-sections.md) | When should a project import a file, and what must survive packing? | Two Planner schedules sharing one Calc estimate |
 | [Federation and version control](federation-and-version-control.md) | Why can a decision need review when the composed model looks unchanged? | Following column K1 through four revisions |
 | [Saving and merging](saving-and-merging.md) | How does an application save a file it only partly understands? | Changing a task while a colleague saves the same file |
 | [Opinions and history](opinions-and-history.md) | Which contributions survive a save and which edits belong in Git? | Reopening a decision on K1 and editing two occurrences of a CAD block |

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="326" viewBox="0 0 800 326" role="img" aria-labelledby="title description">
+  <title id="title">Two Planner schedules share a single Calc estimate</title>
+  <desc id="description">Each arrow is an import. Both projects import work.ifcx and costs.ifcx. The tender schedule splits the six piles over two days. The site schedule puts them all on Monday. Revising the shared driving rate changes the price for both drafts.</desc>
+  <style>
+    .canvas { fill: #fff }
+    text { font: 18px Arial, sans-serif; fill: #243c56; text-anchor: middle }
+    .bold { font-weight: bold }
+    .entry { fill: #deedff; stroke: #5282b7; stroke-width: 1.5 }
+    .schedule { fill: #f1f5f9; stroke: #8ca0b8; stroke-width: 1.4 }
+    .shared { fill: #dcf7ed; stroke: #148568; stroke-width: 1.5 }
+    .edge { stroke: #506782; stroke-width: 2; fill: none; marker-end: url(#arrow) }
+    .tip { fill: #506782 }
+    @media (prefers-color-scheme: dark) {
+      .canvas { fill: #0d1117 }
+      text { fill: #f0f6fc }
+      .entry { fill: #192f4a; stroke: #82bfff }
+      .schedule { fill: #192737; stroke: #67809b }
+      .shared { fill: #113d36; stroke: #4dd8ad }
+      .edge { stroke: #a4bbd3 }
+      .tip { fill: #a4bbd3 }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path class="tip" d="M0 0 L12 6 L0 12 Z"/>
+    </marker>
+  </defs>
+  <rect class="canvas" width="800" height="326" rx="14"/>
+  <text class="bold" x="122" y="33">Tender draft</text>
+  <text class="bold" x="400" y="33">Shared sources</text>
+  <text class="bold" x="678" y="33">Site draft</text>
+
+  <rect class="entry" x="18" y="76" width="208" height="72" rx="8"/>
+  <text class="bold" x="122" y="118">project.ifcx</text>
+  <rect class="entry" x="574" y="76" width="208" height="72" rx="8"/>
+  <text class="bold" x="678" y="118">site.ifcx</text>
+
+  <rect class="shared" x="276" y="60" width="248" height="88" rx="8"/>
+  <text class="bold" x="400" y="96">work.ifcx</text>
+  <text x="400" y="124">Drive piles P01–P06</text>
+  <path class="edge" d="M227 99H271"/>
+  <path class="edge" d="M573 99H529"/>
+
+  <rect class="schedule" x="18" y="198" width="208" height="110" rx="8"/>
+  <text class="bold" x="122" y="229">planning.ifcx</text>
+  <text x="122" y="261">Mon · P01–P03</text>
+  <text x="122" y="287">Tue · P04–P06</text>
+  <rect class="schedule" x="574" y="198" width="208" height="110" rx="8"/>
+  <text class="bold" x="678" y="229">site-planning.ifcx</text>
+  <text x="678" y="261">Mon · P01–P06</text>
+  <text x="678" y="287">One task</text>
+  <path class="edge" d="M122 149V193"/>
+  <path class="edge" d="M678 149V193"/>
+
+  <rect class="shared" x="276" y="198" width="248" height="110" rx="8"/>
+  <text class="bold" x="400" y="229">costs.ifcx</text>
+  <text x="400" y="261">Calc · driving item</text>
+  <text x="400" y="287">EUR 1,500 → 1,650</text>
+  <path class="edge" d="M227 128H251V253H271"/>
+  <path class="edge" d="M573 128H549V253H529"/>
+</svg>

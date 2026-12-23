@@ -75,6 +75,9 @@ one JSON value per line. The draft also lists Parquet as a table format.
 The prototype reads the archive entries into memory. Separating tables
 makes selective reading possible, but the reader still has to implement it.
 
+See [layers, revisions and sections](layers-and-sections.md#inside-a-combined-file)
+for what an editable package must preserve when several sources share tables.
+
 ## What to try from IFCCAD
 
 ### Preserve UUIDs and compress repeated prefixes
