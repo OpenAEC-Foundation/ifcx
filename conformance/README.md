@@ -25,7 +25,7 @@ or changes the priced quantity.
 ## Project edit
 
 Open the [layered example](../examples/README.md#move-p03-in-a-layered-project)
-and allow edits only to planning. Move P03 to Tuesday and update both task
+and target only planning. Move P03 to Tuesday and update both task
 names in one batch. Before applying the batch, the project must still show
 the original allocation. After applying it, reopen the planning source and
 compare its `data` with [project-edit.json](project-edit.json) as JSON values.
@@ -34,6 +34,19 @@ The entry, work and cost sources must be unchanged. The estimator still sees
 the six-pile item at EUR 1,500. An intervening change to the same planning
 source must reject the entire stale batch. Run `cargo test -p ifcx-api` to
 check the [session rules](../crates/ifcx-api/tests/session.rs) and wrapper.
+
+Use the same inputs to check [local publication](../crates/ifcx-api/tests/local.rs)
+and the [storage contract](../crates/ifcx-api/tests/storage.rs).
+
+- Add a separate note to Monday's task in the current file. Keep both the
+  note and the new assignments on a second save. Preserve untouched literals
+  such as `9007199254740993123` and `1.50` exactly.
+- Move P02 instead of P03 in the current file. Expect a conflict on the work
+  references and retain the local plan. Leave the file unchanged.
+- Replace the file after preparation. Expect a failed conditional write.
+  Keep the newer file and allow the local edit to be retried.
+- Remove P03 from the driving work in another layer. A planning validator
+  checking the updated work must be able to reject publication.
 
 ## Shared path
 

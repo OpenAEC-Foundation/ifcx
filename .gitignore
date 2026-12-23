@@ -1,6 +1,7 @@
 /target
 **/*.rs.bk
 Cargo.lock
+*.ifcx.lock
 *.pdb
 *.dll
 *.so
