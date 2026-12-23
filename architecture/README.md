@@ -7,6 +7,23 @@ the same object at the same path or connect distinct objects through
 references. The aim is to preserve that meaning across applications,
 storage formats and project revisions.
 
+## Start with one edit
+
+Move pile P03 from Monday to Tuesday in [the six-pile example](../examples/README.md#six-piles-two-jobs).
+The planner changes two tasks. The estimator still prices one job covering
+six piles. Both tools refer to the same work, even when they organise it
+differently.
+
+| Step | Where to start | What to check |
+| --- | --- | --- |
+| Model the work | [Shared objects and references](modelling-principles.md#reusing-shared-domain-objects) | Moving a pile preserves the identity of the work. |
+| Save the edit | [Project API](project-api.md) and [lossless saves](saving-and-merging.md) | Only the intended planning data changes. An unrelated price edit survives. |
+| Reopen in another tool | [Expected references and total](../conformance/README.md#reusing-shared-work) | Each pile is scheduled once. The estimate still covers all six. |
+
+The [Rust example](../crates/ifcx-api/examples/pile_driving.rs) exercises
+the edit on JSON sources. Record what the applications actually read back
+in [the cross-tool test tracker](https://github.com/OpenAEC-Foundation/ifcx/issues/18).
+
 ## Topics
 
 | Topic | Main question | Example |
@@ -31,15 +48,21 @@ and the [IFC5 alpha node model at 1a63082](https://github.com/buildingSMART/IFC5
 
 ## Questions for future discussions
 
-| Topic | Starting question |
+| Design question | Where to follow it |
 | --- | --- |
-| Shared schemas | When should two disciplines share a definition, and how can it evolve without breaking existing files? |
-| Validation | How should a schema express which disagreements require review? |
-| Project references | How should a reader handle repeated imports and unavailable external sources? |
-| Incremental changes | How should a change file withdraw an override so the lower value becomes visible again? |
-| Compact storage | Which block sizes work well for both selective reads and small edits? |
-| [Variants and scenarios](variants-and-scenarios.md) | How should a project encode group membership, selections and requirements? |
-| Variants and history | When should a design alternative use a separate view, a branch or both? |
+| How can independently authored sources keep their schema versions when bundled together? | [Schema compatibility](https://github.com/OpenAEC-Foundation/ifcx-schema/issues/6#issuecomment-7995774261) and [shared imports](https://github.com/OpenAEC-Foundation/ifcx/issues/15) |
+| How can several proposals for one value coexist, and when does a decision need review? | [Pile tip level](https://github.com/OpenAEC-Foundation/ifcx-schema/issues/11) and [review check](../conformance/README.md#pile-tip-level) |
+| How do tools agree on scenario selections and requirements? When is a separate branch useful? | [Variant groups](https://github.com/OpenAEC-Foundation/ifcx-schema/issues/12) and [federation and version control](federation-and-version-control.md) |
+| Which drawing data can travel with a model while keeping links to its elements? | [Plan view and source references](https://github.com/OpenAEC-Foundation/open-bim-suite/issues/513) |
+| How do writers prevent lost updates to a file or a project with several sources? | [Local writers](https://github.com/OpenAEC-Foundation/ifcx/issues/13) and [server transactions](https://github.com/OpenAEC-Foundation/ifcx/issues/14) |
+| How can an edit withdraw an override and reveal the lower value again? | [Opinions and history](opinions-and-history.md) and [incremental saves](incremental-saves.md) |
+| How can a reader recover editable layers and their imports from a combined file? | [Question on the post-alpha draft at `e54b563`](https://github.com/buildingSMART/IFC5-development/pull/105#issuecomment-7995760799) |
+| Which encoding and block sizes suit selective reads and small edits? | [Compact storage](https://github.com/OpenAEC-Foundation/ifcx/issues/16) and [on-demand reads](https://github.com/OpenAEC-Foundation/ifcx/issues/17) |
+
+The [OpenAEC sections experiment](storage.md#openaec-sections-01-experiment)
+can [reconstruct ordered sources](../conformance/README.md#experimental-section-package)
+from a package. Its layer mapping is an OpenAEC proposal. The adapter
+currently reads the whole package and cannot write it back.
 
 ## When to revisit a principle
 
