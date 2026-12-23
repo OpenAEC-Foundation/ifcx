@@ -1,0 +1,13 @@
+[package]
+name = "ifcx-save"
+description = "Save an opened IFCX file without losing what other software or people wrote in it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+# `raw_value`: what did not change goes back into the file as the text it was.
+serde_json = { workspace = true, features = ["raw_value"] }
+thiserror = { workspace = true }

@@ -33,7 +33,13 @@ composed object with [the expected result](conformance/shared-path.json).
 Use [ifcx-core](crates/ifcx-core/) to parse and write IFCX JSON, query entries
 and combine contributions at shared paths. Use [ifcx-api](crates/ifcx-api/)
 for [project sessions](architecture/project-api.md) that track the source of
-a value and apply a batch of edits to one chosen layer.
+a value and apply a batch of edits to one chosen layer. Use
+[ifcx-save](crates/ifcx-save/), also available as `ifcx_core::save`, to
+[save an opened file without losing anything](architecture/saving-and-merging.md) in it.
+
+[ifcx-save-wasm](crates/ifcx-save-wasm/) is `ifcx-save` for tools in TypeScript,
+for the browser, a worker and Node. `node crates/ifcx-save-wasm/build.mjs`
+builds and checks `target/ifcx-save`. Copy that folder to the tool.
 
 Try `cargo run -p ifcx-api --example pile_driving` to move one pile between
 tasks while preserving the cost item. See the [Rust API guide](docs/README.md).

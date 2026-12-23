@@ -2,7 +2,8 @@
 //!
 //! Read and write IFCX JSON with [`parser`]. The [`document`] module defines
 //! the data model. Use [`query`] to filter entries and [`compose`] to combine
-//! contributions from multiple layers.
+//! contributions from multiple layers. An application that saves a file it
+//! opened uses [`save`], which keeps everything it does not know.
 //!
 //! ## Header metadata
 //!
@@ -43,6 +44,7 @@ pub mod document;
 pub mod error;
 pub mod parser;
 pub mod query;
+pub use ifcx_save as save;
 
 // Re-export key types
 pub use document::{IfcxDataEntry, IfcxDocument, IfcxHeader, IfcxImport};

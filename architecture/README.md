@@ -16,6 +16,7 @@ storage formats and project revisions.
 | [Structural analysis](structural-analysis.md) | How can a solver refine its mesh without changing the building? | One physical beam, one analytical member and four finite elements |
 | [Layer composition](layer-composition.md) | Which contributions form a view and which overrides require review? | Sharing a structural subproject between two views |
 | [Federation and version control](federation-and-version-control.md) | Why can a decision need review when the composed model looks unchanged? | Following column K1 through four revisions |
+| [Saving and merging](saving-and-merging.md) | How does an application save a file it only partly understands? | Changing a task while a colleague saves the same file |
 | [Opinions and history](opinions-and-history.md) | Which contributions survive a save and which edits belong in Git? | Reopening a decision on K1 and editing two occurrences of a CAD block |
 | [Compact storage](storage.md) | How can we read one value without decoding the entire model? | Finding a window label after repacking component tables |
 | [Incremental saves and compaction](incremental-saves.md) | When do row numbers change and how do references stay valid? | Removing K2 and saving two more edits to the width table |
