@@ -40,6 +40,7 @@ composed view or inspect the sources behind a value.
 | Alpha JSON | Readable examples and existing integrations | [IFC5 alpha at 1a63082](https://github.com/buildingSMART/IFC5-development/blob/1a63082ada967c683cfacee2005f8f749c8e1b79/schema/ifcx.tsp#L79-L90) |
 | ZIP with a JSON index and component tables | Exchange structured data across tools | [Post-alpha proposal #105](https://github.com/buildingSMART/IFC5-development/pull/105) |
 | Binary index and CBOR tables, optionally compressed with Zstandard | Compact working snapshots | [IFCCAD experiment at a5fa2ab7](https://github.com/OpenAEC-Foundation/ifccad/blob/a5fa2ab71b295cbdb818756b3fccf962325fd2f3/docs/experiments/uuid-drawing-context.md#compact-rust-snapshots) |
+| JSON directory with JSON or binary indexes per layer | Edit an estimate while leaving CAD compressed | [OpenAEC proposal for Beatrix](#hybrid-storage-for-beatrix) |
 
 For exchange, follow the upstream format supported by both tools.
 Keep the experimental `IFCSLOT` layout behind a separate adapter.
@@ -166,6 +167,73 @@ following imports. Its limits include 32 MiB input, 128 MiB of ZIP members,
 96 MiB of reconstructed sources and 100,000 contributions. Unsupported
 packages fail before composition. Selective reads, writing archives and
 editing sections independently are outside this experiment.
+
+## Hybrid storage for Beatrix
+
+**OpenAEC research proposal · [IFCX #16](https://github.com/OpenAEC-Foundation/ifcx/issues/16).**
+Can Calc change one price in `Beatrix.ifcx` without decoding the drawing
+index or geometry? Use standalone IFCX JSON as the reference. Compare
+three layouts for the same contributions. The first uses a JSON index
+and component tables, the second a binary index and CBOR tables, and
+the third lets each layer choose its encoding within one package.
+
+The [post-alpha index at `e54b563`](https://github.com/buildingSMART/IFC5-development/blob/e54b563f1801f4a46ce374efdd40adad1e73a09a/schema/ifcx-index-file.tsp#L43-L87)
+lists sections and tables for the file. The proposed hybrid layout adds
+a small JSON directory. It records the entry point, layer order, stable
+layer IDs, selected revisions, ordered sections, imports and dependencies.
+For each layer it gives the location and format version of its index.
+Keep node lists out of the directory. Each layer has one authoritative
+index, even when several layers contribute to the same object path.
+
+### One drawing and a separate projection
+
+Use the [Beatrix generator at `9bb144e`](https://github.com/OpenAEC-Foundation/ifcx-explorer/blob/9bb144e85f0110658b6280a952ef65ffe50cdaac/viewer/scripts/beatrix_sections.py)
+and the [read test in IFCCAD #51](https://github.com/OpenAEC-Foundation/ifccad/issues/51)
+as the reference. The test reconstructed nine layers from ten sections.
+The following encodings are proposed for the experiment.
+
+| Contribution | Proposed storage | What a reader can do |
+| --- | --- | --- |
+| Estimate, quantities, work and planning | JSON index per layer with NDJSON tables | Read the estimate and its dependencies while leaving CAD closed. |
+| Ground-floor drawing (`urn:beatrix:ground:cad`) | One binary index and CBOR tables for S2 and S3, with independently compressed Zstandard blocks | Open geometry and annotations as one drawing while retaining both sections and their origins. |
+| Projection links (S4) | Separate JSON index and NDJSON tables | List the model paths recorded for a line without decoding its geometry. Resolving the targets requires the relevant sources. |
+| Building model | Start with the JSON layout, then try binary storage in a separate run | Isolate the effect of changing the drawing encoding first. |
+
+Select layers by ID. S2, S3 and S4 are labels in this fixture. Keep
+cross-layer references as stable object paths, including UUIDs. Confine
+row numbers and offsets to the local snapshot. Preserve each source's
+[imports and schema version](https://github.com/OpenAEC-Foundation/ifcx-schema/blob/main/parts/README.md#definities-in-een-bestand)
+when [packing or extracting it](layers-and-sections.md#what-an-editable-handover-must-preserve).
+A reader missing a required decoder must report an incomplete view.
+A writer may copy an untouched layer verbatim if it can preserve its
+dependencies. Otherwise it must refuse the save.
+
+### Change one price in Calc
+
+1. Open the [example budget](https://github.com/OpenAEC-Foundation/ifcx-explorer/blob/9bb144e85f0110658b6280a952ef65ffe50cdaac/viewer/scripts/beatrix_work.py)
+   with the CAD index and tables unavailable to the decoder. Check all
+   2,703 items and the initial total of EUR 397,443.12 against a full read.
+2. Change one unit price. Keep the rate and line total consistent in
+   `openaec::cost::estimateItem` and `openaec::calc::price`. Save, reopen
+   and check that the budget changed by exactly the difference between
+   the two line totals. Compare the stored CAD index and table bytes
+   before and after the edit. They should be identical.
+3. Reopen the drawing with S4. Check the original 4,571 entities, drawing
+   order, 12 dimension anchors and all 5,053 references to 426 model
+   paths. Preserve every target of the 478 lines with multiple sources.
+
+For each layout measure file size, peak memory, time to first estimate
+and save time. Trace bytes read, decompressed, copied and rewritten
+separately. Rebuilding a ZIP can copy the entire drawing even when
+the decoder never opens it. Compare a full rewrite with an
+[incremental save](incremental-saves.md).
+
+The [sections reader](#openaec-sections-01-experiment) loads the whole
+package. [IFCX #17](https://github.com/OpenAEC-Foundation/ifcx/issues/17)
+covers selective reads. The [IFCCAD snapshot at `c424adf0`](https://github.com/OpenAEC-Foundation/ifccad/blob/c424adf039e9e9c1c9de0f870ae89080433da5a1/docs/experiments/uuid-drawing-context.md#compact-rust-snapshots)
+also loads in full and rejects additional IFCX content. Hybrid writeback
+remains untested. Keep the experiment in `ifcx-storage` and CAD validation
+in IFCCAD. Leave exchange formats and save defaults unchanged.
 
 ## Checks to try
 
