@@ -4,6 +4,13 @@
 between files. A single file is a convenient handover. Use an import when
 several independently maintained projects need to follow the same source.
 
+Choose the file boundary and the encoding independently. A drawing
+can stay in its own file while a team revises it, then travel with
+the estimate in a single package. [Hybrid storage for Beatrix](storage.md#hybrid-storage-for-beatrix)
+explores keeping the drawing index binary and the estimate index in
+JSON. Packing the two together leaves their identities, schema imports
+and composition order intact.
+
 ## Two schedules, one estimate
 
 Suppose two teams maintain their own schedules in Planner. The tender

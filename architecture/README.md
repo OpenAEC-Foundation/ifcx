@@ -40,6 +40,7 @@ in [the cross-tool test tracker](https://github.com/OpenAEC-Foundation/ifcx/issu
 | [Saving and merging](saving-and-merging.md) | How does an application save a file it only partly understands? | Changing a task while a colleague saves the same file |
 | [Opinions and history](opinions-and-history.md) | Which contributions survive a save and which edits belong in Git? | Reopening a decision on K1 and editing two occurrences of a CAD block |
 | [Compact storage](storage.md) | How can we read one value without decoding the entire model? | Finding a window label after repacking component tables |
+| [Hybrid storage for Beatrix](storage.md#hybrid-storage-for-beatrix) | Can one package use different index encodings per layer? | Changing a price in Calc without decoding the CAD index |
 | [Incremental saves and compaction](incremental-saves.md) | When do row numbers change and how do references stay valid? | Removing K2 and saving two more edits to the width table |
 
 These are OpenAEC design choices informed by the
